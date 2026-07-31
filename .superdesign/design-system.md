@@ -129,6 +129,11 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   no library. Masked diagonally so they fade out over the headline and live in
   the open space to its right. Alpha stays at 0.045–0.085 so they read as
   atmosphere, never as an object competing with the type.
+- **Staggered menu** (under 900px) — two warm layers (terracotta, sand-deep)
+  slide in from the right at 0ms and 70ms, the paper panel lands at 140ms, then
+  numbered rows rise out of their masks from 240ms at 60ms intervals. Closing
+  reverses the order so the panel leaves before its backing layers. The toggle
+  cycles Menu/Close in a 1em window and rotates a + into an x.
 - **Performance strip** — the one place the page speaks in numbers. Mono
   throughout, 2×2 stat grid, hairline rule above each tile, value above label.
   Reads as instrumentation, not marketing.
@@ -154,6 +159,10 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   be reachable from any screenful of the page.
 - Mobile-first reality check: readable at 390px, no horizontal scroll, tap
   targets ≥ 44px.
+- Anything that opens over the page — menus, dialogs — must be `inert` and
+  hidden from screen readers when closed, trap Tab while open, close on Escape,
+  return focus to whatever opened it, and lock the page behind it. A panel that
+  is merely translated off-screen is still in the tab order.
 - No third-party JavaScript. No framework. If a feature needs a build step, it
   probably doesn't belong on this site.
 - Decoration yields to the page. Anything animated must hold its frames until

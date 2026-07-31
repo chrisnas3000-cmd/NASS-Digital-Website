@@ -259,6 +259,8 @@ p:last-child { margin-bottom: 0; }
 }
 
 .nav__inner {
+  position: relative;
+  z-index: 95;             /* stays clickable above the menu panel (z-index 90) */
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -323,46 +325,203 @@ p:last-child { margin-bottom: 0; }
 
 .nav__actions { display: flex; align-items: center; gap: 0.75rem; }
 
-.nav__burger {
+/* ── menu toggle ────────────────────────────────────────────────
+   A word that cycles Menu/Close in a 1em window, plus a mark that
+   turns from + to x. Two lines only — the reference's three-line
+   "Menu / … / Close" needs the DOM to change mid-animation. */
+
+.nav__toggle {
   display: none;
-  flex-direction: column;
-  justify-content: center;
-  gap: 5px;
-  width: 42px; height: 42px;
-  padding: 0;
+  align-items: center;
+  gap: 0.55rem;
+  height: 42px;
+  padding: 0 0.9rem;
   background: none;
   border: 1px solid var(--line);
-  border-radius: 50%;
+  border-radius: 999px;
+  color: var(--ink);
   cursor: pointer;
+  transition: border-color 0.3s, background-color 0.3s;
 }
-.nav__burger span {
-  display: block;
-  width: 16px; height: 1.5px;
-  margin-inline: auto;
-  background: var(--ink);
-  transition: transform 0.35s var(--ease), opacity 0.25s;
-}
-.nav__burger[aria-expanded="true"] span:first-child { transform: translateY(3.25px) rotate(45deg); }
-.nav__burger[aria-expanded="true"] span:last-child  { transform: translateY(-3.25px) rotate(-45deg); }
+.nav__toggle:hover { border-color: var(--ink); }
 
-.mobile-menu {
+.nav__toggle-window {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  line-height: 1;
+}
+.nav__toggle-cycle {
+  display: block;
+  transition: transform 0.45s var(--ease);
+}
+.nav__toggle-cycle span { display: block; height: 1em; line-height: 1; }
+.nav__toggle[aria-expanded="true"] .nav__toggle-cycle { transform: translateY(-1em); }
+
+.nav__toggle-mark {
+  position: relative;
+  width: 12px; height: 12px;
+  transition: transform 0.5s var(--ease);
+}
+.nav__toggle[aria-expanded="true"] .nav__toggle-mark { transform: rotate(135deg); }
+
+.nav__toggle-bar {
+  position: absolute;
+  background: currentColor;
+  border-radius: 2px;
+  transition: transform 0.5s var(--ease);
+}
+.nav__toggle-bar--h { top: 50%; left: 0; width: 100%; height: 1.5px; margin-top: -0.75px; }
+.nav__toggle-bar--v { left: 50%; top: 0; height: 100%; width: 1.5px; margin-left: -0.75px; }
+
+/* ── staggered menu panel ───────────────────────────────────────
+   Warm layers arrive first, the paper panel lands on top of them.
+   Closing reverses the order, so the panel leaves before its
+   backing layers rather than stranding them on screen. */
+
+.menu {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  visibility: hidden;            /* also keeps it out of the tab order */
+  pointer-events: none;
+}
+.nav.is-menu-open .menu { visibility: visible; pointer-events: auto; }
+
+.menu__layers, .menu__panel {
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: min(100%, 460px);
+}
+
+.menu__layer {
+  position: absolute;
+  inset: 0;
+  transform: translateX(100%);
+  transition: transform 0.55s var(--ease) var(--out-delay, 0ms);
+}
+.menu__layer--1 { background: var(--terracotta); }
+.menu__layer--2 { background: var(--sand-deep); }
+
+.menu__panel {
   display: flex;
   flex-direction: column;
-  gap: 0.25rem;
-  padding: 0.5rem var(--gutter) 2rem;
-  background: rgba(244, 237, 228, 0.97);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid var(--line-soft);
+  gap: 2rem;
+  padding: 6.5rem var(--gutter) 2.5rem;
+  background: var(--paper);
+  border-left: 1px solid var(--line-soft);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  transform: translateX(100%);
+  transition: transform 0.6s var(--ease) var(--out-delay, 0ms);
 }
-.mobile-menu[hidden] { display: none; }
-.mobile-menu a {
-  font-family: var(--serif);
-  font-size: 1.75rem;
+
+/* opening: layer 1, layer 2, then the panel */
+.nav.is-menu-open .menu__layer--1 { transform: translateX(0); transition-delay: 0ms; }
+.nav.is-menu-open .menu__layer--2 { transform: translateX(0); transition-delay: 70ms; }
+.nav.is-menu-open .menu__panel   { transform: translateX(0); transition-delay: 140ms; }
+
+/* closing: panel first, layers trailing behind it */
+.menu__panel   { --out-delay: 0ms; }
+.menu__layer--2 { --out-delay: 60ms; }
+.menu__layer--1 { --out-delay: 120ms; }
+
+.menu__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 0.35rem;
+}
+.menu__item { overflow: hidden; }        /* the mask the labels rise out of */
+.menu__item a {
+  display: flex;
+  align-items: baseline;
+  gap: 0.85rem;
   text-decoration: none;
-  padding-block: 0.55rem;
-  border-bottom: 1px solid var(--line-soft);
+  padding-block: 0.35rem;
+  /* The whole row rises out of the mask. Transforming only the label left
+     the numbers sitting there on their own while the words were still
+     off-screen. */
+  transform: translateY(115%) rotate(4deg);
+  transition: transform 0.75s var(--ease);
 }
-.mobile-menu a:last-child { color: var(--terracotta); border-bottom: 0; }
+.nav.is-menu-open .menu__item a { transform: none; }
+.menu__item:nth-child(1) a { transition-delay: 240ms; }
+.menu__item:nth-child(2) a { transition-delay: 300ms; }
+.menu__item:nth-child(3) a { transition-delay: 360ms; }
+.menu__item:nth-child(4) a { transition-delay: 420ms; }
+.menu__item:nth-child(5) a { transition-delay: 480ms; }
+.menu__num {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--terracotta-ink);
+  flex: none;
+}
+.menu__label {
+  display: inline-block;
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 11vw, 3.2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+  transition: color 0.25s;
+}
+.menu__item a:hover .menu__label,
+.menu__item a:focus-visible .menu__label { color: var(--terracotta-ink); }
+
+.menu__foot {
+  margin-top: auto;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+  opacity: 0;
+  transform: translateY(22px);
+  transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
+}
+.nav.is-menu-open .menu__foot { opacity: 1; transform: none; transition-delay: 420ms; }
+
+.menu__eyebrow { margin-bottom: 1rem; }
+.menu__wa { margin-bottom: 1.5rem; }
+
+.menu__socials {
+  list-style: none;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+.menu__socials a {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  text-decoration: none;
+  padding-block: 0.35rem;
+}
+.menu__socials a:hover { color: var(--terracotta-ink); }
+.menu__socials a.is-placeholder { color: var(--ink-faint); }
+
+.menu__where {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  color: var(--ink-faint);
+  margin: 0;
+}
+
+/* Dim the page behind the panel without a separate element. */
+.menu::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(42, 35, 32, 0.34);
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+}
+.nav.is-menu-open .menu::before { opacity: 1; }
 
 /* ─────────────── hero ─────────────── */
 
@@ -981,7 +1140,7 @@ p:last-child { margin-bottom: 0; }
 
 @media (max-width: 900px) {
   .nav__links { display: none; }
-  .nav__burger { display: flex; }
+  .nav__toggle { display: inline-flex; }
   .nav__actions .btn span { display: none; }
   .nav__actions .btn { padding: 0.6rem; width: 40px; height: 40px; }
 
@@ -996,6 +1155,11 @@ p:last-child { margin-bottom: 0; }
 }
 
 @media (max-width: 560px) {
+  /* The Menu/Close toggle is wider than the icon it replaced; drop the
+     wordmark's second line rather than let it wrap. */
+  .wordmark__sub { display: none; }
+  .wordmark__dot { margin-inline: 0.15rem 0; }
+
   .hero { min-height: auto; padding-top: 8rem; }
   .contact__details > div { flex-direction: column; gap: 0.2rem; }
   .contact__details dt { width: auto; }

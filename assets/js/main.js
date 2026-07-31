@@ -78,26 +78,92 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
-  /* ── Mobile menu ───────────────────────────────────────────────────── */
+  /* ── Staggered menu ────────────────────────────────────────────────── */
 
   var burger = document.getElementById("burger");
   var menu = document.getElementById("mobile-menu");
+  var menuPanel = menu.querySelector(".menu__panel");
+  var menuOpen = false;
+  var lastFocused = null;
 
-  function setMenu(open) {
-    burger.setAttribute("aria-expanded", String(open));
-    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
-    menu.hidden = !open;
+  var FOCUSABLE = 'a[href], button:not([disabled]), input, select, textarea, [tabindex]:not([tabindex="-1"])';
+
+  function menuFocusables() {
+    return Array.prototype.filter.call(
+      menuPanel.querySelectorAll(FOCUSABLE),
+      function (el) { return el.offsetParent !== null; }
+    );
   }
 
-  burger.addEventListener("click", function () {
-    setMenu(burger.getAttribute("aria-expanded") !== "true");
-  });
+  function setMenu(open) {
+    if (open === menuOpen) return;
+    menuOpen = open;
+
+    nav.classList.toggle("is-menu-open", open);
+    burger.setAttribute("aria-expanded", String(open));
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+
+    /* Closed, the panel is out of the tab order and hidden from screen
+       readers. visibility:hidden covers older browsers; inert covers the
+       rest. The reference left it focusable, so keyboard users tabbed
+       straight into an invisible menu. */
+    if (open) {
+      menu.removeAttribute("inert");
+      menu.removeAttribute("aria-hidden");
+    } else {
+      menu.setAttribute("inert", "");
+      menu.setAttribute("aria-hidden", "true");
+    }
+
+    /* Hold the page still behind the panel. */
+    document.body.style.overflow = open ? "hidden" : "";
+
+    if (open) {
+      lastFocused = document.activeElement;
+      var first = menuFocusables()[0];
+      if (first) setTimeout(function () { first.focus(); }, reduced ? 0 : 260);
+    } else if (lastFocused && lastFocused.focus) {
+      lastFocused.focus();
+      lastFocused = null;
+    }
+  }
+
+  setMenu(false);
+  menu.setAttribute("inert", "");
+  menu.setAttribute("aria-hidden", "true");
+
+  burger.addEventListener("click", function () { setMenu(!menuOpen); });
+
+  /* A link, or the dimmed area beside the panel, both close it. */
   menu.addEventListener("click", function (e) {
-    if (e.target.tagName === "A") setMenu(false);
+    if (e.target.closest("a")) setMenu(false);
+    else if (!e.target.closest(".menu__panel")) setMenu(false);
   });
+
   document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape") setMenu(false);
+    if (!menuOpen) return;
+
+    if (e.key === "Escape") { setMenu(false); return; }
+    if (e.key !== "Tab") return;
+
+    /* Keep Tab inside the panel while it is open. */
+    var items = menuFocusables();
+    if (!items.length) return;
+    var first = items[0], last = items[items.length - 1];
+
+    if (e.shiftKey && document.activeElement === first) {
+      e.preventDefault(); last.focus();
+    } else if (!e.shiftKey && document.activeElement === last) {
+      e.preventDefault(); first.focus();
+    }
   });
+
+  /* The toggle only exists on small screens — don't strand an open panel
+     when the viewport grows past the breakpoint. */
+  var wide = window.matchMedia("(min-width: 901px)");
+  var onWide = function (e) { if (e.matches) setMenu(false); };
+  if (wide.addEventListener) wide.addEventListener("change", onWide);
+  else if (wide.addListener) wide.addListener(onWide);
 
   /* ── Reveal on scroll ──────────────────────────────────────────────── */
 

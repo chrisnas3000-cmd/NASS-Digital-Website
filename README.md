@@ -65,11 +65,11 @@ date in the note beneath them. If a number gets worse, publish the worse number
 or delete that tile — never leave a stale one up.
 
 Current values were measured on 31 July 2026 with the hero ribbons on:
-Lighthouse mobile, simulated slow connection, median of repeated runs —
-291 KB transferred, 2.7 s largest paint, 0 third-party requests.
+Lighthouse mobile, simulated slow connection, median of three runs —
+92, 301 KB transferred, 2.7 s largest paint, 0 third-party requests.
 
-The hero background costs 2 points: `off` measures 95 with 0 ms of blocking
-time, `ribbons` measures 93 with 150 ms. Re-measure if you change it.
+The hero background costs a couple of points: `off` measures 95 with 0 ms of
+blocking time, `ribbons` around 92-93. Re-measure if you change it.
 
 Adding four project screenshots will push the weight up. Export them as WebP at
 1200 × 900 and keep each under ~120 KB, and the score should hold.
@@ -100,6 +100,27 @@ drifting path instead, so it is never frozen.
 Those constraints are load-bearing, not polish: without them this effect costs
 15 Lighthouse points. Fill rate is the whole expense, so if you make the
 ribbons bigger, wider or more numerous, measure again.
+
+## The menu
+
+Under 900px the nav collapses into a staggered panel: two warm layers slide in
+from the right, the paper panel lands on top of them, then the numbered items
+rise out of their masks. It is CSS transforms and `transition-delay` — no
+animation library.
+
+The behaviour that matters is in `main.js`:
+
+- closed, the panel carries `inert` and `aria-hidden` and sits at
+  `visibility: hidden`, so it is out of the tab order and invisible to screen
+  readers — otherwise keyboard users tab into a menu they cannot see
+- open, focus moves to the first item and **Tab is trapped inside the panel**
+- Escape closes it and returns focus to the toggle
+- the page behind is scroll-locked while it is open
+- growing the viewport past 900px closes it, so an open panel is never stranded
+  where its toggle no longer exists
+
+Menu links, and the dimmed area beside the panel, both close it. The WhatsApp
+button and the socials inside read from `config.js` like everywhere else.
 
 ## Adding your work
 
