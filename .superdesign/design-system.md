@@ -48,14 +48,17 @@ Personal and tactile rather than cold-minimal.
 | `--ink` | `#2A2320` | body text, footer background |
 | `--ink-soft` | `#6E625A` | secondary text |
 | `--ink-faint` | `#A2958B` | placeholders, meta labels |
-| `--terracotta` | `#C2603F` | primary accent, CTAs, italic emphasis |
-| `--terracotta-d` | `#A94E30` | accent hover |
+| `--terracotta` | `#C2603F` | display only — large type, dots, marks |
+| `--terracotta-ink` | `#A94E30` | anything with small text on or in it: buttons, links, numbers |
+| `--terracotta-d` | `#8F3E22` | hover / pressed |
 | `--olive` | `#6B7A5A` | availability dot, success state |
 | `--line` | `rgba(42,35,32,0.14)` | rules and borders |
 | `--line-soft` | `rgba(42,35,32,0.08)` | section dividers |
 
 Terracotta is an accent, not a surface — one or two uses per viewport.
-Never place terracotta text on sand at small sizes; keep it to 18px+.
+Split by job, not by taste: `--terracotta` is 3.6:1 on sand, which clears the
+3:1 large-text floor and nothing else. Anything at body size — buttons, links,
+numbers — uses `--terracotta-ink` at 4.7:1 on sand and 5.2:1 under white.
 
 ### Type
 
@@ -121,6 +124,11 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   inline errors under each field
 - **Stack line** — mono, `--fs-xs`, `--ink-faint`, sits between a project's
   description and its tags: what it was actually built with, joined by " · "
+- **Hero canvas** — a cursor-reactive background in the warm palette
+  (ribbons / threads / field), drawn in canvas 2D with no library. Masked
+  diagonally so it fades out over the headline and lives in the open space to
+  its right. Alpha stays low enough that it reads as atmosphere, never as an
+  object competing with the type.
 - **Performance strip** — the one place the page speaks in numbers. Mono
   throughout, 2×2 stat grid, hairline rule above each tile, value above label.
   Reads as instrumentation, not marketing.
@@ -146,3 +154,8 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   targets ≥ 44px.
 - No third-party JavaScript. No framework. If a feature needs a build step, it
   probably doesn't belong on this site.
+- Decoration yields to the page. Anything animated must hold its frames until
+  load finishes, stop when off-screen or the tab is hidden, cap its frame rate,
+  and collapse under `prefers-reduced-motion`. Measure the Lighthouse cost
+  before and after — the first cut of the hero canvas cost 15 points, and the
+  fix was fewer pixels, not fewer ideas.

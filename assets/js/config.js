@@ -20,6 +20,12 @@ window.NASS_CONFIG = {
   LINKEDIN: "",
   BEHANCE: "",
 
+  /* The animated hero background.
+     "ribbons" | "threads" | "field" | "off"
+     All are warm, cursor-reactive and dependency-free. Set "off" to remove
+     it entirely — the hero is designed to stand on its typography alone. */
+  HERO_BACKGROUND: "ribbons",
+
   /* Where the contact form posts.
      Create a free endpoint at formspree.io / web3forms.com / usebasin.com
      and paste the URL here, e.g. "https://formspree.io/f/abcdwxyz"

@@ -61,6 +61,15 @@
     }
   });
 
+  /* ── Hero background ───────────────────────────────────────────────── */
+
+  var heroCanvas = document.getElementById("hero-canvas");
+  if (heroCanvas && typeof window.initHeroBackground === "function") {
+    var variant = CFG.HERO_BACKGROUND || "ribbons";
+    if (variant === "off") heroCanvas.remove();
+    else window.initHeroBackground(heroCanvas, variant);
+  }
+
   /* ── Sticky nav ────────────────────────────────────────────────────── */
 
   var nav = document.getElementById("nav");

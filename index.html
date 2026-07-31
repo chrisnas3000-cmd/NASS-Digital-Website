@@ -68,6 +68,8 @@
 <!-- ───────────────────────────── HERO ───────────────────────────── -->
 <section class="hero">
   <div class="hero__glow" aria-hidden="true"></div>
+  <!-- Purely decorative; pointer-events are off so it never intercepts a click. -->
+  <canvas class="hero__canvas" id="hero-canvas" aria-hidden="true"></canvas>
   <div class="container">
 
     <p class="eyebrow hero__eyebrow">
@@ -524,15 +526,15 @@
 
       <dl class="perf__grid">
         <div class="perf__stat">
-          <dd data-perf="lighthouse">95<span class="unit">/100</span></dd>
+          <dd data-perf="lighthouse">93<span class="unit">/100</span></dd>
           <dt>Lighthouse performance</dt>
         </div>
         <div class="perf__stat">
-          <dd data-perf="weight">278<span class="unit">KB</span></dd>
+          <dd data-perf="weight">296<span class="unit">KB</span></dd>
           <dt>Transferred, first visit</dt>
         </div>
         <div class="perf__stat">
-          <dd data-perf="lcp">2.6<span class="unit">s</span></dd>
+          <dd data-perf="lcp">2.7<span class="unit">s</span></dd>
           <dt>Largest paint</dt>
         </div>
         <div class="perf__stat">
@@ -586,6 +588,7 @@
 </footer>
 
 <script src="assets/js/config.js"></script>
+<script src="assets/js/hero-background.js"></script>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

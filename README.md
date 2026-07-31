@@ -20,6 +20,7 @@ window.NASS_CONFIG = {
   INSTAGRAM:     "",  // full URL
   LINKEDIN:      "",
   BEHANCE:       "",
+  HERO_BACKGROUND: "ribbons",   // "ribbons" | "threads" | "field" | "off"
   FORM_ENDPOINT: ""   // e.g. https://formspree.io/f/abcdwxyz
 };
 ```
@@ -58,11 +59,42 @@ Then update the four `data-perf` values in `index.html` and the "Last measured"
 date in the note beneath them. If a number gets worse, publish the worse number
 or delete that tile — never leave a stale one up.
 
-Current values were measured on 31 July 2026: Lighthouse mobile, simulated slow
-connection, 278 KB transferred, 2.6 s largest paint, 0 third-party requests.
+Current values were measured on 31 July 2026 with the default `ribbons` hero
+background: Lighthouse mobile, simulated slow connection, 296 KB transferred,
+2.7 s largest paint, 0 third-party requests.
+
+**The hero background changes the score**, so re-measure if you switch it:
+
+| `HERO_BACKGROUND` | Lighthouse | Blocking time |
+| --- | --- | --- |
+| `off` | 95 | 0 ms |
+| `threads` | 95 | 0 ms |
+| `ribbons` | 93 | 150 ms |
+| `field` | 93 | 170 ms |
 
 Adding four project screenshots will push the weight up. Export them as WebP at
 1200 × 900 and keep each under ~120 KB, and the score should hold.
+
+## The hero background
+
+An interactive canvas sits behind the hero: warm shapes that track the cursor,
+hand-written in canvas 2D with no dependencies and no third-party request.
+Pick one in `assets/js/config.js`:
+
+```js
+HERO_BACKGROUND: "ribbons"   // "ribbons" | "threads" | "field" | "off"
+```
+
+- **ribbons** — soft tapered ribbons trailing the cursor
+- **threads** — fine contour lines bending around it, the most restrained
+- **field** — a slow drift of warm blooms parting around it
+- **off** — removes the canvas entirely; the hero stands on its typography
+
+It stops rendering the moment the hero scrolls out of view or the tab is
+hidden, holds every frame until the page has finished loading, caps at 30 fps,
+renders at 1× device pixel ratio, and draws a single still frame under
+`prefers-reduced-motion`. With no cursor — on a phone — the shapes follow a slow
+drifting path instead, so it is never frozen.
 
 ## Adding your work
 
@@ -87,6 +119,7 @@ assets/css/fonts.css        self-hosted @font-face declarations
 assets/css/styles.css       design tokens + all styling
 assets/fonts/               woff2 files (SIL OFL — see LICENSE.md there)
 assets/js/config.js         ← your details go here
+assets/js/hero-background.js  the interactive hero canvas
 assets/js/main.js           nav, reveals, Beirut clock, form
 assets/img/favicon.svg
 .superdesign/design-system.md   design system, for Superdesign / future work
