@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>NASS Digital Studio — Websites made for people.</title>
+<meta name="description" content="NASS Digital Studio is a Beirut-based web design studio. We design and build websites made for people — warm, fast and made to be used." />
+<meta name="theme-color" content="#F4EDE4" />
+
+<meta property="og:type" content="website" />
+<meta property="og:title" content="NASS Digital Studio — Websites made for people." />
+<meta property="og:description" content="A Beirut-based web design studio. We design and build websites made for people." />
+<!-- TODO: add your own social share image at assets/img/og.jpg and set the absolute URL below -->
+<meta property="og:image" content="assets/img/og.jpg" />
+<meta name="twitter:card" content="summary_large_image" />
+
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+
+<link rel="stylesheet" href="assets/css/styles.css" />
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+</head>
+<body>
+
+<div class="grain" aria-hidden="true"></div>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<!-- ───────────────────────────── NAV ───────────────────────────── -->
+<header class="nav" id="nav">
+  <div class="nav__inner container">
+    <a class="wordmark" href="#top" aria-label="NASS Digital Studio — home">
+      <span class="wordmark__name">NASS</span><span class="wordmark__dot" aria-hidden="true"></span>
+      <span class="wordmark__sub">Digital Studio</span>
+    </a>
+
+    <nav class="nav__links" aria-label="Primary">
+      <a href="#work">Work</a>
+      <a href="#services">Services</a>
+      <a href="#process">Process</a>
+      <a href="#studio">Studio</a>
+    </nav>
+
+    <div class="nav__actions">
+      <a class="btn btn--sm btn--solid" href="#contact" data-whatsapp data-wa-message="Hi NASS! I'd like to talk about a website.">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.35 4.96L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01a9.9 9.9 0 0 0 9.93-9.9A9.9 9.9 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.32-1.96 1.36-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.95-4.69-4.14-.14-.19-1.12-1.49-1.12-2.84 0-1.35.7-2.02.95-2.29a1 1 0 0 1 .72-.34h.52c.17 0 .39-.06.6.46l.83 2c.07.14.11.3.02.48l-.3.5c-.1.14-.21.3-.09.52.12.21.54.9 1.17 1.46.8.72 1.48.94 1.7 1.05.2.1.33.09.46-.06l.66-.77c.17-.2.32-.14.53-.07l1.94.92c.21.1.35.15.4.24.05.08.05.5-.19 1.18Z"/></svg>
+        <span>WhatsApp us</span>
+      </a>
+      <button class="nav__burger" id="burger" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="#work">Work</a>
+    <a href="#services">Services</a>
+    <a href="#process">Process</a>
+    <a href="#studio">Studio</a>
+    <a href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main id="main">
+<span id="top"></span>
+
+<!-- ───────────────────────────── HERO ───────────────────────────── -->
+<section class="hero">
+  <div class="hero__glow" aria-hidden="true"></div>
+  <div class="container">
+
+    <p class="eyebrow hero__eyebrow">
+      <span class="pulse" aria-hidden="true"></span>
+      Beirut, Lebanon — taking on new projects
+    </p>
+
+    <h1 class="hero__title">
+      <span class="line"><span class="line__in">Websites made</span></span>
+      <span class="line"><span class="line__in">for <em>people</em>.</span></span>
+    </h1>
+
+    <div class="hero__foot">
+      <p class="hero__lead">
+        NASS Digital Studio designs and builds websites for businesses that want
+        to be understood — not just seen. Warm, fast, and made to be used by
+        actual humans.
+      </p>
+
+      <div class="hero__cta">
+        <a class="btn btn--solid btn--lg" href="#contact" data-whatsapp data-wa-message="Hi NASS! I'd like to request a website.">
+          <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.35 4.96L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01a9.9 9.9 0 0 0 9.93-9.9A9.9 9.9 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.32-1.96 1.36-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.95-4.69-4.14-.14-.19-1.12-1.49-1.12-2.84 0-1.35.7-2.02.95-2.29a1 1 0 0 1 .72-.34h.52c.17 0 .39-.06.6.46l.83 2c.07.14.11.3.02.48l-.3.5c-.1.14-.21.3-.09.52.12.21.54.9 1.17 1.46.8.72 1.48.94 1.7 1.05.2.1.33.09.46-.06l.66-.77c.17-.2.32-.14.53-.07l1.94.92c.21.1.35.15.4.24.05.08.05.5-.19 1.18Z"/></svg>
+          <span>Request a website</span>
+        </a>
+        <a class="btn btn--ghost btn--lg" href="#work">See our work</a>
+      </div>
+    </div>
+  </div>
+
+  <a class="scroll-cue" href="#work" aria-label="Scroll to work">
+    <span class="scroll-cue__line" aria-hidden="true"></span>
+    <span class="scroll-cue__txt">Scroll</span>
+  </a>
+</section>
+
+<!-- ───────────────────────────── MARQUEE ───────────────────────────── -->
+<div class="marquee" aria-hidden="true">
+  <div class="marquee__track">
+    <span>Web design</span><span class="marquee__dot"></span>
+    <span>Development</span><span class="marquee__dot"></span>
+    <span>Brand &amp; identity</span><span class="marquee__dot"></span>
+    <span>E-commerce</span><span class="marquee__dot"></span>
+    <span>Care &amp; hosting</span><span class="marquee__dot"></span>
+    <span>Web design</span><span class="marquee__dot"></span>
+    <span>Development</span><span class="marquee__dot"></span>
+    <span>Brand &amp; identity</span><span class="marquee__dot"></span>
+    <span>E-commerce</span><span class="marquee__dot"></span>
+    <span>Care &amp; hosting</span><span class="marquee__dot"></span>
+  </div>
+</div>
+
+<!-- ───────────────────────────── WORK ───────────────────────────── -->
+<section class="section" id="work">
+  <div class="container">
+
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">01 — Selected work</p>
+      <h2 class="section__title">Every project starts<br />with a conversation.</h2>
+      <p class="section__note">
+        A few of the sites we've designed and built. Each one shaped around a
+        real business, real customers and a real budget.
+      </p>
+    </div>
+
+    <!--
+      ══════════════════════════════════════════════════════════════════════
+      HOW TO ADD A REAL PROJECT
+      ══════════════════════════════════════════════════════════════════════
+      Replace one <article class="work-card is-empty"> block below with:
+
+      <article class="work-card" data-reveal>
+        <a class="work-card__media" href="https://client-site.com" target="_blank" rel="noopener">
+          <img src="assets/img/work/client-name.jpg" alt="Homepage of Client Name" loading="lazy" width="1200" height="900" />
+        </a>
+        <div class="work-card__meta">
+          <h3 class="work-card__title">Client Name</h3>
+          <p class="work-card__desc">One line on what you built and what it changed.</p>
+          <ul class="tags">
+            <li>Web design</li>
+            <li>Development</li>
+          </ul>
+        </div>
+      </article>
+
+      Images: 4:3, ~1200×900, exported as .jpg or .webp into assets/img/work/
+      ══════════════════════════════════════════════════════════════════════
+    -->
+
+    <div class="work-grid">
+      <article class="work-card is-empty" data-reveal>
+        <div class="work-card__media work-card__media--a">
+          <span class="work-card__index">01</span>
+          <span class="work-card__hint">Project slot</span>
+        </div>
+        <div class="work-card__meta">
+          <h3 class="work-card__title is-placeholder">Your first project</h3>
+          <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+        </div>
+      </article>
+
+      <article class="work-card is-empty" data-reveal>
+        <div class="work-card__media work-card__media--b">
+          <span class="work-card__index">02</span>
+          <span class="work-card__hint">Project slot</span>
+        </div>
+        <div class="work-card__meta">
+          <h3 class="work-card__title is-placeholder">Your second project</h3>
+          <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+        </div>
+      </article>
+
+      <article class="work-card is-empty" data-reveal>
+        <div class="work-card__media work-card__media--c">
+          <span class="work-card__index">03</span>
+          <span class="work-card__hint">Project slot</span>
+        </div>
+        <div class="work-card__meta">
+          <h3 class="work-card__title is-placeholder">Your third project</h3>
+          <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+        </div>
+      </article>
+
+      <article class="work-card is-empty" data-reveal>
+        <div class="work-card__media work-card__media--d">
+          <span class="work-card__index">04</span>
+          <span class="work-card__hint">Project slot</span>
+        </div>
+        <div class="work-card__meta">
+          <h3 class="work-card__title is-placeholder">Your fourth project</h3>
+          <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+        </div>
+      </article>
+    </div>
+
+    <p class="work-foot" data-reveal>
+      Want to be the next one?
+      <a class="link" href="#contact">Tell us about your project</a>
+    </p>
+  </div>
+</section>
+
+<!-- ───────────────────────────── SERVICES ───────────────────────────── -->
+<section class="section section--alt" id="services">
+  <div class="container">
+
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">02 — Services</p>
+      <h2 class="section__title">What we do,<br />in plain words.</h2>
+      <p class="section__note">
+        No packages full of jargon. You tell us what your business needs, we tell
+        you exactly what it costs and how long it takes.
+      </p>
+    </div>
+
+    <ul class="services">
+      <li class="service" data-reveal>
+        <span class="service__num">01</span>
+        <div class="service__body">
+          <h3 class="service__title">Web design</h3>
+          <p>
+            Layouts, typography and colour built around your customers — not a
+            template. You see the design before a single line of code is written.
+          </p>
+        </div>
+        <ul class="tags service__tags">
+          <li>UI design</li><li>Design systems</li><li>Copy support</li>
+        </ul>
+      </li>
+
+      <li class="service" data-reveal>
+        <span class="service__num">02</span>
+        <div class="service__body">
+          <h3 class="service__title">Development</h3>
+          <p>
+            Fast, hand-built sites that load in a blink and work on every phone
+            in Lebanon — including the one with the bad signal.
+          </p>
+        </div>
+        <ul class="tags service__tags">
+          <li>Responsive build</li><li>CMS</li><li>Performance</li>
+        </ul>
+      </li>
+
+      <li class="service" data-reveal>
+        <span class="service__num">03</span>
+        <div class="service__body">
+          <h3 class="service__title">Brand &amp; identity</h3>
+          <p>
+            Logo, palette and voice for new businesses, or a careful refresh for
+            one that has grown out of its old look.
+          </p>
+        </div>
+        <ul class="tags service__tags">
+          <li>Logo</li><li>Visual identity</li><li>Guidelines</li>
+        </ul>
+      </li>
+
+      <li class="service" data-reveal>
+        <span class="service__num">04</span>
+        <div class="service__body">
+          <h3 class="service__title">E-commerce</h3>
+          <p>
+            Online shops that are simple to run day to day — stock, orders and
+            local payment or delivery options that actually make sense here.
+          </p>
+        </div>
+        <ul class="tags service__tags">
+          <li>Storefront</li><li>Payments</li><li>Training</li>
+        </ul>
+      </li>
+
+      <li class="service" data-reveal>
+        <span class="service__num">05</span>
+        <div class="service__body">
+          <h3 class="service__title">Care &amp; hosting</h3>
+          <p>
+            We don't disappear at launch. Updates, backups, small changes and a
+            person who answers on WhatsApp when something looks off.
+          </p>
+        </div>
+        <ul class="tags service__tags">
+          <li>Maintenance</li><li>Hosting</li><li>Support</li>
+        </ul>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<!-- ───────────────────────────── PROCESS ───────────────────────────── -->
+<section class="section" id="process">
+  <div class="container">
+
+    <div class="section__head" data-reveal>
+      <p class="eyebrow">03 — How it works</p>
+      <h2 class="section__title">Four steps,<br />no surprises.</h2>
+    </div>
+
+    <ol class="steps">
+      <li class="step" data-reveal>
+        <span class="step__num">01</span>
+        <h3 class="step__title">Talk</h3>
+        <p>
+          A short call or a WhatsApp thread. What you sell, who buys it, what the
+          site has to achieve. Free, and no obligation.
+        </p>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step__num">02</span>
+        <h3 class="step__title">Plan</h3>
+        <p>
+          You get a written proposal: pages, features, price and timeline. One
+          page, plain language, fixed number.
+        </p>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step__num">03</span>
+        <h3 class="step__title">Design &amp; build</h3>
+        <p>
+          Design first, approved by you, then built. You review as we go — no
+          waiting weeks to see something.
+        </p>
+      </li>
+      <li class="step" data-reveal>
+        <span class="step__num">04</span>
+        <h3 class="step__title">Launch &amp; look after</h3>
+        <p>
+          We put it live, hand over every account, and stay reachable for the
+          small things that always come up.
+        </p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<!-- ───────────────────────────── STUDIO / TRUST ───────────────────────────── -->
+<section class="section section--alt" id="studio">
+  <div class="container studio">
+
+    <div class="studio__intro" data-reveal>
+      <p class="eyebrow">04 — The studio</p>
+      <h2 class="section__title">Small studio.<br />Beirut based.</h2>
+    </div>
+
+    <div class="studio__body">
+      <p class="studio__lead" data-reveal>
+        NASS means people. That's not a clever tagline — it's how we pick projects
+        and how we design. A website should feel like a good conversation with
+        the person behind the business.
+      </p>
+      <p data-reveal>
+        We work with small businesses, restaurants, clinics, shops and founders
+        across Lebanon and the region. You deal directly with the people doing
+        the work — no account managers, no ticket numbers, no template dropped on
+        your logo.
+      </p>
+
+      <ul class="promises">
+        <li data-reveal><strong>Fixed prices.</strong> You know the full cost before we start.</li>
+        <li data-reveal><strong>You own everything.</strong> Domain, hosting, accounts, files — all in your name.</li>
+        <li data-reveal><strong>We answer.</strong> WhatsApp during working hours, same day.</li>
+        <li data-reveal><strong>Built to load.</strong> Fast on 3G, readable on any phone.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!--
+  ══════════════════════════════════════════════════════════════════════
+  OPTIONAL: TESTIMONIALS — uncomment and fill once you have real quotes.
+  Never invent these; one real sentence beats five made-up ones.
+  ══════════════════════════════════════════════════════════════════════
+  <section class="section" id="words">
+    <div class="container">
+      <div class="section__head"><p class="eyebrow">05 — Kind words</p></div>
+      <figure class="quote">
+        <blockquote>Real sentence from a real client.</blockquote>
+        <figcaption>Name — Business, Beirut</figcaption>
+      </figure>
+    </div>
+  </section>
+-->
+
+<!-- ───────────────────────────── CONTACT ───────────────────────────── -->
+<section class="section contact" id="contact">
+  <div class="container contact__grid">
+
+    <div class="contact__intro" data-reveal>
+      <p class="eyebrow">05 — Start here</p>
+      <h2 class="contact__title">Tell us about<br />your project.</h2>
+      <p class="contact__lead">
+        Send a message on WhatsApp or fill the form — whichever you prefer. We
+        reply to every serious enquiry, usually the same day.
+      </p>
+
+      <a class="btn btn--solid btn--lg contact__wa" href="#contact-form" data-whatsapp data-wa-message="Hi NASS! I'd like to request a website.">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.35 4.96L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01a9.9 9.9 0 0 0 9.93-9.9A9.9 9.9 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.32-1.96 1.36-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.95-4.69-4.14-.14-.19-1.12-1.49-1.12-2.84 0-1.35.7-2.02.95-2.29a1 1 0 0 1 .72-.34h.52c.17 0 .39-.06.6.46l.83 2c.07.14.11.3.02.48l-.3.5c-.1.14-.21.3-.09.52.12.21.54.9 1.17 1.46.8.72 1.48.94 1.7 1.05.2.1.33.09.46-.06l.66-.77c.17-.2.32-.14.53-.07l1.94.92c.21.1.35.15.4.24.05.08.05.5-.19 1.18Z"/></svg>
+        <span>Message us on WhatsApp</span>
+      </a>
+
+      <dl class="contact__details">
+        <div>
+          <dt>Email</dt>
+          <dd><a class="link" href="#" data-contact="email">your@email.com</a></dd>
+        </div>
+        <div>
+          <dt>Instagram</dt>
+          <dd><a class="link" href="#" data-contact="instagram" target="_blank" rel="noopener">@yourhandle</a></dd>
+        </div>
+        <div>
+          <dt>Studio</dt>
+          <dd>Beirut, Lebanon — <span data-beirut-time>—</span></dd>
+        </div>
+      </dl>
+    </div>
+
+    <!--
+      ══════════════════════════════════════════════════════════════════
+      FORM DELIVERY — the form needs an endpoint to reach your inbox.
+      Easiest: create a free form at https://formspree.io (or Web3Forms,
+      Basin, Netlify Forms) and paste the endpoint URL into
+      assets/js/config.js → FORM_ENDPOINT.
+      Until then the form falls back to opening WhatsApp / your mail app
+      with the message pre-filled, so it never silently loses an enquiry.
+      ══════════════════════════════════════════════════════════════════
+    -->
+    <form class="form" id="contact-form" novalidate data-reveal>
+      <div class="field">
+        <label for="name">Your name</label>
+        <input id="name" name="name" type="text" autocomplete="name" required placeholder="Nour Khoury" />
+        <p class="field__err" data-err-for="name"></p>
+      </div>
+
+      <div class="field">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" autocomplete="email" required placeholder="nour@business.com" />
+        <p class="field__err" data-err-for="email"></p>
+      </div>
+
+      <div class="field">
+        <label for="business">Business <span class="opt">(optional)</span></label>
+        <input id="business" name="business" type="text" autocomplete="organization" placeholder="Name of your business" />
+      </div>
+
+      <div class="field field--row">
+        <div>
+          <label for="type">What do you need?</label>
+          <div class="select">
+            <select id="type" name="type">
+              <option>A new website</option>
+              <option>A redesign</option>
+              <option>An online shop</option>
+              <option>Branding</option>
+              <option>Something else</option>
+            </select>
+            <span class="select__arrow" aria-hidden="true"></span>
+          </div>
+        </div>
+        <div>
+          <label for="budget">Rough budget</label>
+          <div class="select">
+            <select id="budget" name="budget">
+              <option>Not sure yet</option>
+              <option>Under $1,000</option>
+              <option>$1,000 – $3,000</option>
+              <option>$3,000 – $7,000</option>
+              <option>$7,000+</option>
+            </select>
+            <span class="select__arrow" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="message">Tell us a little about it</label>
+        <textarea id="message" name="message" rows="5" required placeholder="What the business does, what the site needs to do, and when you'd like it live."></textarea>
+        <p class="field__err" data-err-for="message"></p>
+      </div>
+
+      <!-- honeypot: hidden from people, tempting to bots -->
+      <input class="hp" type="text" name="_website" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+      <button class="btn btn--solid btn--lg btn--block" type="submit">
+        <span>Send the enquiry</span>
+        <svg class="ico ico--arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m0 0-5.5-5.5M18 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </button>
+
+      <p class="form__status" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+</main>
+
+<!-- ───────────────────────────── FOOTER ───────────────────────────── -->
+<footer class="footer">
+  <div class="container">
+    <p class="footer__tag">Websites made<br />for people.</p>
+
+    <div class="footer__cols">
+      <div>
+        <h4>Studio</h4>
+        <a href="#work">Work</a>
+        <a href="#services">Services</a>
+        <a href="#process">Process</a>
+        <a href="#studio">About</a>
+      </div>
+      <div>
+        <h4>Talk to us</h4>
+        <a href="#contact" data-whatsapp data-wa-message="Hi NASS! I'd like to request a website.">WhatsApp</a>
+        <a href="#" data-contact="email">Email</a>
+        <a href="#contact">Contact form</a>
+      </div>
+      <div>
+        <h4>Elsewhere</h4>
+        <a href="#" data-contact="instagram" target="_blank" rel="noopener">Instagram</a>
+        <a href="#" data-contact="linkedin" target="_blank" rel="noopener">LinkedIn</a>
+        <a href="#" data-contact="behance" target="_blank" rel="noopener">Behance</a>
+      </div>
+    </div>
+
+    <div class="footer__base">
+      <p>© <span data-year>2026</span> NASS Digital Studio — Beirut, Lebanon</p>
+      <p><span data-beirut-time>—</span> local time</p>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/config.js"></script>
+<script src="assets/js/main.js"></script>
+</body>
+</html>

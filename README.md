@@ -1,0 +1,93 @@
+# NASS Digital Studio
+
+Marketing site for NASS Digital Studio — a Beirut-based web design studio.
+
+> **Websites made for people.**
+
+Static HTML, CSS and JavaScript. No build step, no dependencies, no framework.
+Open `index.html` in a browser and it runs.
+
+---
+
+## Make it yours
+
+Everything you need to fill in lives in **one file**: `assets/js/config.js`.
+
+```js
+window.NASS_CONFIG = {
+  WHATSAPP:      "",  // digits only, e.g. 96170123456
+  EMAIL:         "",
+  INSTAGRAM:     "",  // full URL
+  LINKEDIN:      "",
+  BEHANCE:       "",
+  FORM_ENDPOINT: ""   // e.g. https://formspree.io/f/abcdwxyz
+};
+```
+
+Any value left empty degrades gracefully instead of breaking:
+
+| Empty value | What the site does |
+| --- | --- |
+| `WHATSAPP` | WhatsApp buttons scroll to the contact form instead of opening a dead link |
+| `EMAIL` / socials | The link renders as a muted placeholder, not a broken link |
+| `FORM_ENDPOINT` | The form opens WhatsApp (or your mail app) with the enquiry pre-filled, so nothing is lost |
+
+### Contact form delivery
+
+The form needs somewhere to post. Create a free endpoint at
+[Formspree](https://formspree.io), [Web3Forms](https://web3forms.com) or
+[Basin](https://usebasin.com), then paste the URL into `FORM_ENDPOINT`.
+A honeypot field already filters the obvious bots.
+
+---
+
+## Adding your work
+
+The Work section ships with four **empty project slots** — designed to look
+intentional while they wait, not broken.
+
+1. Export a screenshot at roughly **1200 × 900** (4:3) into `assets/img/work/`
+2. Open `index.html`, find the `HOW TO ADD A REAL PROJECT` comment above the grid
+3. Replace one `<article class="work-card is-empty">` block with the real-project
+   markup shown in that comment
+
+There's also a commented-out testimonials section further down. Uncomment it
+once you have a real quote — one true sentence beats five invented ones.
+
+---
+
+## Structure
+
+```
+index.html                  the whole page
+assets/css/styles.css       design tokens + all styling
+assets/js/config.js         ← your details go here
+assets/js/main.js           nav, reveals, Beirut clock, form
+assets/img/favicon.svg
+.superdesign/design-system.md   design system, for Superdesign / future work
+```
+
+## Design
+
+Warm Mediterranean — sand paper, ink brown, terracotta accent. Editorial serif
+display (Fraunces) over a clean sans (Inter), generous spacing, and motion kept
+subtle: a staggered headline reveal, scroll-triggered fades, a slow marquee.
+Everything respects `prefers-reduced-motion`.
+
+Full tokens and rules: [`.superdesign/design-system.md`](.superdesign/design-system.md).
+
+## Deploying
+
+Drag the folder onto [Netlify Drop](https://app.netlify.com/drop), or point
+Vercel / Cloudflare Pages / GitHub Pages at this repo. There is nothing to
+build — publish the root directory as-is.
+
+Before going live: replace `assets/img/og.jpg` with a real social share image
+(1200 × 630) and set its absolute URL in the `og:image` meta tag.
+
+## Accessibility & performance
+
+Skip link, visible focus rings, labelled form fields with inline errors,
+semantic landmarks, reduced-motion support, no layout shift, and no third-party
+JavaScript. The only external request is the Google Fonts stylesheet — self-host
+the two families if you want the page fully self-contained.
