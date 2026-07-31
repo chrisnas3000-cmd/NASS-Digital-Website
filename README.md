@@ -20,7 +20,7 @@ window.NASS_CONFIG = {
   INSTAGRAM:     "",  // full URL
   LINKEDIN:      "",
   BEHANCE:       "",
-  HERO_BACKGROUND: "ribbons",   // "ribbons" | "threads" | "field" | "off"
+  HERO_BACKGROUND: "ribbons",   // "ribbons" | "off"
   FORM_ENDPOINT: ""   // e.g. https://formspree.io/f/abcdwxyz
 };
 ```
@@ -55,46 +55,51 @@ python3 -m http.server 8000                     # serve the site
 npx lighthouse http://127.0.0.1:8000/index.html --only-categories=performance --view
 ```
 
+**Run it three times and take the median.** Lighthouse varies by several points
+between runs on the same unchanged page — a single run once read 80 for a build
+that reliably measures 93. One lucky run is as dishonest as a made-up number,
+and one unlucky run will send you chasing a regression that isn't there.
+
 Then update the four `data-perf` values in `index.html` and the "Last measured"
 date in the note beneath them. If a number gets worse, publish the worse number
 or delete that tile — never leave a stale one up.
 
-Current values were measured on 31 July 2026 with the default `ribbons` hero
-background: Lighthouse mobile, simulated slow connection, 296 KB transferred,
-2.7 s largest paint, 0 third-party requests.
+Current values were measured on 31 July 2026 with the hero ribbons on:
+Lighthouse mobile, simulated slow connection, median of repeated runs —
+291 KB transferred, 2.7 s largest paint, 0 third-party requests.
 
-**The hero background changes the score**, so re-measure if you switch it:
-
-| `HERO_BACKGROUND` | Lighthouse | Blocking time |
-| --- | --- | --- |
-| `off` | 95 | 0 ms |
-| `threads` | 95 | 0 ms |
-| `ribbons` | 93 | 150 ms |
-| `field` | 93 | 170 ms |
+The hero background costs 2 points: `off` measures 95 with 0 ms of blocking
+time, `ribbons` measures 93 with 150 ms. Re-measure if you change it.
 
 Adding four project screenshots will push the weight up. Export them as WebP at
 1200 × 900 and keep each under ~120 KB, and the score should hold.
 
 ## The hero background
 
-An interactive canvas sits behind the hero: warm shapes that track the cursor,
-hand-written in canvas 2D with no dependencies and no third-party request.
-Pick one in `assets/js/config.js`:
+An interactive canvas sits behind the hero: three soft terracotta ribbons that
+trail the cursor, hand-written in canvas 2D with no dependencies and no
+third-party request. Toggle it in `assets/js/config.js`:
 
 ```js
-HERO_BACKGROUND: "ribbons"   // "ribbons" | "threads" | "field" | "off"
+HERO_BACKGROUND: "ribbons"   // "ribbons" | "off"
 ```
 
-- **ribbons** — soft tapered ribbons trailing the cursor
-- **threads** — fine contour lines bending around it, the most restrained
-- **field** — a slow drift of warm blooms parting around it
-- **off** — removes the canvas entirely; the hero stands on its typography
+`off` removes the canvas entirely and the hero stands on its typography.
+
+A diagonal CSS mask fades the canvas out over the headline, so the ribbons
+occupy the open space beside the type rather than competing with it. If you
+ever change the hero layout, adjust that mask in `styles.css` (`.hero__canvas`)
+to match — readability of the headline comes first.
 
 It stops rendering the moment the hero scrolls out of view or the tab is
 hidden, holds every frame until the page has finished loading, caps at 30 fps,
 renders at 1× device pixel ratio, and draws a single still frame under
-`prefers-reduced-motion`. With no cursor — on a phone — the shapes follow a slow
+`prefers-reduced-motion`. With no cursor — on a phone — the ribbons follow a slow
 drifting path instead, so it is never frozen.
+
+Those constraints are load-bearing, not polish: without them this effect costs
+15 Lighthouse points. Fill rate is the whole expense, so if you make the
+ribbons bigger, wider or more numerous, measure again.
 
 ## Adding your work
 
@@ -119,7 +124,7 @@ assets/css/fonts.css        self-hosted @font-face declarations
 assets/css/styles.css       design tokens + all styling
 assets/fonts/               woff2 files (SIL OFL — see LICENSE.md there)
 assets/js/config.js         ← your details go here
-assets/js/hero-background.js  the interactive hero canvas
+assets/js/hero-background.js  the interactive hero ribbons
 assets/js/main.js           nav, reveals, Beirut clock, form
 assets/img/favicon.svg
 .superdesign/design-system.md   design system, for Superdesign / future work

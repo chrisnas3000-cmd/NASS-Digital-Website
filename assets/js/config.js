@@ -20,10 +20,9 @@ window.NASS_CONFIG = {
   LINKEDIN: "",
   BEHANCE: "",
 
-  /* The animated hero background.
-     "ribbons" | "threads" | "field" | "off"
-     All are warm, cursor-reactive and dependency-free. Set "off" to remove
-     it entirely — the hero is designed to stand on its typography alone. */
+  /* The animated hero background: warm ribbons that trail the cursor.
+     "ribbons" to keep it, "off" to remove it entirely — the hero is
+     designed to stand on its typography alone. */
   HERO_BACKGROUND: "ribbons",
 
   /* Where the contact form posts.

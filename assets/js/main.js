@@ -65,9 +65,8 @@
 
   var heroCanvas = document.getElementById("hero-canvas");
   if (heroCanvas && typeof window.initHeroBackground === "function") {
-    var variant = CFG.HERO_BACKGROUND || "ribbons";
-    if (variant === "off") heroCanvas.remove();
-    else window.initHeroBackground(heroCanvas, variant);
+    if (CFG.HERO_BACKGROUND === "off") heroCanvas.remove();
+    else window.initHeroBackground(heroCanvas);
   }
 
   /* ── Sticky nav ────────────────────────────────────────────────────── */

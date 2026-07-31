@@ -1,49 +1,43 @@
 /* ══════════════════════════════════════════════════════════════════════
-   Hero background — a warm, cursor-reactive canvas.
+   Hero background — warm ribbons that trail the cursor.
 
    The idea is borrowed from a neon three.js "tubes" effect; the execution
-   is not. This is hand-written canvas 2D in the studio's own palette:
-   ~5 KB, no dependencies, no third-party request, and cheap enough for a
-   mid-range phone on a bad connection.
+   is not. Hand-written canvas 2D in the studio's own palette: no
+   dependencies, no third-party request, and cheap enough for a mid-range
+   phone on a bad connection.
 
-   Three variants, chosen via NASS_CONFIG.HERO_BACKGROUND:
-     "ribbons"  soft tapered ribbons trailing the cursor
-     "threads"  fine contour lines bending around it
-     "field"    a slow drift of warm blooms parting around it
-     "off"      nothing renders at all
+   Decoration yields to the page. It holds every frame until the page has
+   loaded and the main thread goes quiet, stops the moment the hero leaves
+   the screen or the tab is hidden, caps at 30fps, renders at 1x device
+   pixel ratio, and draws a single still frame under prefers-reduced-motion.
+   Those constraints are not incidental — without them this costs 15
+   Lighthouse points.
 
-   It pauses when scrolled out of view or the tab is hidden, and renders a
-   single still frame under prefers-reduced-motion.
+   Set NASS_CONFIG.HERO_BACKGROUND to "off" to remove it entirely.
    ══════════════════════════════════════════════════════════════════════ */
 
 (function (global) {
   "use strict";
 
-  /* Palette, as raw channels so alpha can vary per stroke. */
-  var WARM = {
-    terracotta: "194, 96, 63",
-    deep:       "169, 78, 48",
-    olive:      "107, 122, 90",
-    clay:       "178, 126, 97"
-  };
+  /* Palette as raw channels, so alpha can vary per stroke. */
+  var WARM = ["194, 96, 63", "169, 78, 48", "178, 126, 97"];
+
+  var COUNT = 3;    /* ribbons */
+  var NODES = 22;   /* points per ribbon */
+  var SEG   = 27;   /* fixed gap between points — this is what gives the
+                       ribbon its length instead of letting it collapse */
 
   function rgba(channels, alpha) {
     return "rgba(" + channels + "," + alpha + ")";
   }
 
-  /* ── Variant: ribbons ───────────────────────────────────────────────
-     A chain of nodes trailing the pointer, drawn as a tapered polygon
-     that swells in the middle. Two passes — wide and faint, then narrow
-     and stronger — fake a soft edge without the cost of a blur filter. */
-
   function ribbons(ctx) {
-    var COUNT = 3, NODES = 22;
     var strands = [], w = 0, h = 0;
 
     for (var i = 0; i < COUNT; i++) {
       strands.push({
         nodes: [],
-        colour: [WARM.terracotta, WARM.deep, WARM.olive, WARM.clay][i],
+        colour: WARM[i],
         ease: 0.075 + i * 0.012,
         width: 108 - i * 16,
         angle: (i / COUNT) * Math.PI * 2,
@@ -51,14 +45,11 @@
       });
     }
 
-    var SEG = 27;   /* fixed distance between nodes — this is what gives the
-                       ribbon length instead of letting it collapse to a dot */
-
     function resize(nw, nh) {
       w = nw; h = nh;
       strands.forEach(function (s) {
         s.nodes.length = 0;
-        /* Spread the chain out at birth; two nodes at the same point leave
+        /* Spread the chain out at birth; two points at the same spot leave
            the direction vector undefined. */
         for (var i = 0; i < NODES; i++) {
           s.nodes.push({ x: w / 2 - i * SEG, y: h / 2 });
@@ -72,8 +63,8 @@
       ctx.lineJoin = ctx.lineCap = "round";
 
       strands.forEach(function (s) {
-        /* Each ribbon aims at a point orbiting the pointer, so they fan
-           out instead of stacking on the same path. */
+        /* Each ribbon chases a point orbiting the cursor, so they fan out
+           instead of stacking on one path. */
         var a = s.angle + t * 0.00022;
         var tx = px + Math.cos(a) * s.spread;
         var ty = py + Math.sin(a) * s.spread * 0.7;
@@ -82,9 +73,9 @@
         n[0].x += (tx - n[0].x) * s.ease;
         n[0].y += (ty - n[0].y) * s.ease;
 
-        /* Each node is pulled to sit exactly SEG away from the one ahead of
-           it — a rope, not a spring. Without this the whole chain converges
-           on the cursor and the ribbon disappears into a blob. */
+        /* A rope, not a spring: every point sits exactly SEG from the one
+           ahead of it. Lerping instead collapses the whole chain onto the
+           cursor and the ribbon becomes a blob. */
         for (var i = 1; i < n.length; i++) {
           var dx = n[i].x - n[i - 1].x, dy = n[i].y - n[i - 1].y;
           var d = Math.sqrt(dx * dx + dy * dy) || 1;
@@ -92,6 +83,8 @@
           n[i].y = n[i - 1].y + (dy / d) * SEG;
         }
 
+        /* Two passes — wide and faint, then narrow and stronger — give a
+           soft edge without the cost of a blur filter. */
         paint(s, 1.65, 0.045, t);
         paint(s, 1.00, 0.085, t);
       });
@@ -120,8 +113,8 @@
         right.push({ x: cx - nx * halfW, y: cy - ny * halfW });
       }
 
-      /* Midpoint quadratics rather than lineTo — straight segments between
-         26 nodes read as a faceted polygon, not a ribbon. */
+      /* Midpoint quadratics, not lineTo — straight segments between 22
+         points read as a faceted polygon rather than a ribbon. */
       right.reverse();
       ctx.beginPath();
       trace(left);
@@ -152,194 +145,41 @@
     return { resize: resize, draw: draw };
   }
 
-  /* ── Variant: threads ───────────────────────────────────────────────
-     Horizontal contour lines that bulge away from the pointer, like a
-     level map deforming around a hill. The most editorial of the three. */
-
-  function threads(ctx) {
-    var LINES = 16, w = 0, h = 0;
-    var lines = [];
-
-    for (var i = 0; i < LINES; i++) {
-      lines.push({
-        offset: i / (LINES - 1),
-        phase: i * 0.7,
-        amp: 9 + (i % 4) * 5,
-        colour: i % 5 === 0 ? WARM.terracotta : (i % 3 === 0 ? WARM.olive : WARM.clay),
-        alpha: 0.10 + (i % 3) * 0.05
-      });
-    }
-
-    function resize(nw, nh) { w = nw; h = nh; }
-
-    function draw(t, px, py) {
-      ctx.clearRect(0, 0, w, h);
-      ctx.globalCompositeOperation = "multiply";
-      ctx.lineWidth = 1;
-
-      var radius = Math.min(w, h) * 0.42;
-      var step = Math.max(6, w / 90);
-
-      lines.forEach(function (ln) {
-        var baseY = h * (0.1 + ln.offset * 0.8);
-        ctx.beginPath();
-
-        for (var x = -step; x <= w + step; x += step) {
-          var y = baseY + Math.sin(x * 0.0055 + ln.phase + t * 0.00035) * ln.amp;
-
-          /* Gaussian falloff, pushing the line away from the pointer. */
-          var dx = (x - px) / radius, dy = (baseY - py) / radius;
-          var push = Math.exp(-(dx * dx + dy * dy) * 2.2) * 86;
-          y += (baseY >= py ? 1 : -1) * push;
-
-          if (x <= -step) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-        }
-
-        ctx.strokeStyle = rgba(ln.colour, ln.alpha);
-        ctx.stroke();
-      });
-
-      ctx.globalCompositeOperation = "source-over";
-    }
-
-    return { resize: resize, draw: draw };
-  }
-
-  /* ── Variant: field ─────────────────────────────────────────────────
-     Slow warm blooms that drift and part around the pointer. Blobs are
-     pre-rendered once to offscreen canvases — drawing a radial gradient
-     per blob per frame is what makes this kind of effect expensive. */
-
-  function field(ctx) {
-    /* Fewer and broader than you would expect: on a light warm ground,
-       many small blobs read as blotches rather than atmosphere. Olive is
-       left out entirely here — against sand it greys into a stain. */
-    var COUNT = 13, w = 0, h = 0;
-    var sprites = [WARM.terracotta, WARM.clay, WARM.deep].map(makeSprite);
-    var motes = [];
-
-    function makeSprite(colour) {
-      var size = 256;
-      var c = document.createElement("canvas");
-      c.width = c.height = size;
-      var g = c.getContext("2d");
-      var grd = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      grd.addColorStop(0, rgba(colour, 0.42));
-      grd.addColorStop(0.4, rgba(colour, 0.12));
-      grd.addColorStop(1, rgba(colour, 0));
-      g.fillStyle = grd;
-      g.fillRect(0, 0, size, size);
-      return c;
-    }
-
-    /* Compositing 13 huge multiply-blended sprites at full size costs
-       millions of blended pixels a frame. Everything here is soft and
-       out of focus, so it is drawn into a third-size buffer and blitted
-       up once — a ninth of the fill for no visible difference. */
-    var SCALE = 3;
-    var buf = document.createElement("canvas");
-    var bctx = buf.getContext("2d");
-    var bw = 0, bh = 0;
-
-    function resize(nw, nh) {
-      w = nw; h = nh;
-      bw = Math.max(1, Math.ceil(w / SCALE));
-      bh = Math.max(1, Math.ceil(h / SCALE));
-      buf.width = bw; buf.height = bh;
-
-      motes.length = 0;
-      for (var i = 0; i < COUNT; i++) {
-        motes.push({
-          x: Math.random() * bw,
-          y: Math.random() * bh,
-          vx: (Math.random() - 0.5) * 0.055,
-          vy: (Math.random() - 0.5) * 0.055,
-          r: (190 + Math.random() * 240) / SCALE,
-          sprite: sprites[i % sprites.length],
-          alpha: 0.10 + Math.random() * 0.12
-        });
-      }
-    }
-
-    function draw(t, px, py) {
-      /* Everything below happens in buffer space, hence the /SCALE. */
-      var bx = px / SCALE, by = py / SCALE;
-      var reach = Math.min(bw, bh) * 0.32;
-
-      bctx.clearRect(0, 0, bw, bh);
-      bctx.globalCompositeOperation = "multiply";
-
-      motes.forEach(function (m) {
-        m.x += m.vx; m.y += m.vy;
-
-        /* Gentle repulsion — the pointer clears a soft space around itself. */
-        var dx = m.x - bx, dy = m.y - by;
-        var dist = Math.sqrt(dx * dx + dy * dy) || 1;
-        if (dist < reach) {
-          var force = (1 - dist / reach) * 0.3;
-          m.x += (dx / dist) * force;
-          m.y += (dy / dist) * force;
-        }
-
-        /* Wrap, allowing for the blob's own radius. */
-        if (m.x < -m.r) m.x = bw + m.r; else if (m.x > bw + m.r) m.x = -m.r;
-        if (m.y < -m.r) m.y = bh + m.r; else if (m.y > bh + m.r) m.y = -m.r;
-
-        bctx.globalAlpha = m.alpha;
-        bctx.drawImage(m.sprite, m.x - m.r, m.y - m.r, m.r * 2, m.r * 2);
-      });
-
-      bctx.globalAlpha = 1;
-      bctx.globalCompositeOperation = "source-over";
-
-      ctx.clearRect(0, 0, w, h);
-      ctx.drawImage(buf, 0, 0, w, h);
-    }
-
-    return { resize: resize, draw: draw };
-  }
-
-  var VARIANTS = { ribbons: ribbons, threads: threads, field: field };
-
   /* ── Runner ────────────────────────────────────────────────────────── */
 
-  function initHeroBackground(canvas, variantName) {
+  function initHeroBackground(canvas) {
     if (!canvas || !canvas.getContext) return null;
-
-    var build = VARIANTS[variantName];
-    if (!build) return null;
 
     var ctx = canvas.getContext("2d");
     if (!ctx) return null;
 
     var host = canvas.parentElement || canvas;
-    var variant = build(ctx);
+    var variant = ribbons(ctx);
     var reduced = global.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    var w = 0, h = 0, frame = null, visible = true, running = false;
+    var w = 0, h = 0, frame = null, visible = true, running = false, booted = false;
     var pointer = { x: 0, y: 0, active: false, lastMove: 0 };
+    var target = { x: 0, y: 0 };
 
     function size() {
       var rect = host.getBoundingClientRect();
-      /* Fill rate is the entire cost of this effect, and every shape here is
-         a soft translucent gradient — there is no edge for extra pixels to
-         sharpen. Rendering at 1x and letting the browser scale is free
+      /* Fill rate is the entire cost of this effect, and every shape here
+         is a soft translucent gradient — there is no edge for extra pixels
+         to sharpen. Rendering at 1x and letting the browser scale is free
          visually and roughly halves the work on a retina screen. */
-      var dpr = 1;
       w = Math.max(1, Math.round(rect.width));
       h = Math.max(1, Math.round(rect.height));
-      canvas.width = Math.round(w * dpr);
-      canvas.height = Math.round(h * dpr);
+      canvas.width = w;
+      canvas.height = h;
       canvas.style.width = w + "px";
       canvas.style.height = h + "px";
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
       variant.resize(w, h);
       if (!pointer.active) { pointer.x = w / 2; pointer.y = h / 2; }
       if (reduced || !running) variant.draw(0, pointer.x, pointer.y);
     }
 
-    /* With no cursor — touch, or the pointer sitting still — the target
-       wanders a slow Lissajous path so the hero is never frozen. */
+    /* With no cursor — touch, or a pointer sitting still — the target
+       wanders a slow path so the hero is never frozen. */
     function idleTarget(t) {
       return {
         x: w / 2 + Math.cos(t * 0.00021) * w * 0.26,
@@ -355,8 +195,6 @@
       pointer.lastMove = performance.now();
     }
 
-    var target = { x: 0, y: 0 };
-
     var FRAME_MS = 1000 / 30;   /* ambient motion; 60fps is wasted here */
     var lastFrame = 0;
 
@@ -365,7 +203,6 @@
       if (now - lastFrame < FRAME_MS) return;
       lastFrame = now;
 
-      /* Drift back to the idle path if the cursor has been still a while. */
       var idle = idleTarget(now);
       var useIdle = !pointer.active || now - pointer.lastMove > 2600;
       var wantX = useIdle ? idle.x : pointer.x;
@@ -377,11 +214,8 @@
       variant.draw(now, target.x, target.y);
     }
 
-    var booted = false;
-
-    /* The hero animation is decoration; first paint is not. Hold every frame
-       until the page has loaded and the main thread goes quiet, or it eats
-       the load window and shows up as blocking time. */
+    /* The hero animation is decoration; first paint is not. Holding frames
+       until the page is loaded and idle is what keeps blocking time down. */
     function whenIdle(fn) {
       var go = function () {
         if (global.requestIdleCallback) global.requestIdleCallback(fn, { timeout: 1200 });
@@ -421,8 +255,8 @@
       global.addEventListener("resize", size);
     }
 
-    /* Stop rendering the moment the hero leaves the screen — no reason to
-       burn a phone battery behind content nobody is looking at. */
+    /* Stop rendering once the hero leaves the screen — no reason to burn a
+       phone battery behind content nobody is looking at. */
     var io = null;
     if (global.IntersectionObserver) {
       io = new IntersectionObserver(function (entries) {

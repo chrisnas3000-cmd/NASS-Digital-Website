@@ -124,11 +124,11 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   inline errors under each field
 - **Stack line** — mono, `--fs-xs`, `--ink-faint`, sits between a project's
   description and its tags: what it was actually built with, joined by " · "
-- **Hero canvas** — a cursor-reactive background in the warm palette
-  (ribbons / threads / field), drawn in canvas 2D with no library. Masked
-  diagonally so it fades out over the headline and lives in the open space to
-  its right. Alpha stays low enough that it reads as atmosphere, never as an
-  object competing with the type.
+- **Hero ribbons** — three soft tapered ribbons in terracotta, deep terracotta
+  and clay, trailing the cursor on a rope constraint, drawn in canvas 2D with
+  no library. Masked diagonally so they fade out over the headline and live in
+  the open space to its right. Alpha stays at 0.045–0.085 so they read as
+  atmosphere, never as an object competing with the type.
 - **Performance strip** — the one place the page speaks in numbers. Mono
   throughout, 2×2 stat grid, hairline rule above each tile, value above label.
   Reads as instrumentation, not marketing.
@@ -143,7 +143,9 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
 - **Every number on the page must be reproducible.** The performance strip
   carries a measurement date; re-measure after any change to what loads. A
   number that can't be verified gets deleted, not rounded up. This is the whole
-  reason the strip is persuasive.
+  reason the strip is persuasive. Take the median of three runs — Lighthouse
+  swings several points on an unchanged page, and publishing the best run is
+  just a slower way of making the number up.
 - Technical credibility is shown, not styled. Add evidence (measurements, stack
   lines, specifics) rather than tech-looking decoration — no dark mode, terminal
   motifs, grid overlays or acid accents. The audience is non-technical business
