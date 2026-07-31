@@ -41,6 +41,29 @@ A honeypot field already filters the obvious bots.
 
 ---
 
+## Keeping the numbers honest
+
+The section above the footer prints real measurements of this page — Lighthouse
+score, transferred weight, largest paint, third-party request count. It is the
+studio's strongest argument, and it only works if it stays true.
+
+**Re-measure whenever you add images or change what loads:**
+
+```bash
+python3 -m http.server 8000                     # serve the site
+npx lighthouse http://127.0.0.1:8000/index.html --only-categories=performance --view
+```
+
+Then update the four `data-perf` values in `index.html` and the "Last measured"
+date in the note beneath them. If a number gets worse, publish the worse number
+or delete that tile — never leave a stale one up.
+
+Current values were measured on 31 July 2026: Lighthouse mobile, simulated slow
+connection, 278 KB transferred, 2.6 s largest paint, 0 third-party requests.
+
+Adding four project screenshots will push the weight up. Export them as WebP at
+1200 × 900 and keep each under ~120 KB, and the score should hold.
+
 ## Adding your work
 
 The Work section ships with four **empty project slots** — designed to look
@@ -60,7 +83,9 @@ once you have a real quote — one true sentence beats five invented ones.
 
 ```
 index.html                  the whole page
+assets/css/fonts.css        self-hosted @font-face declarations
 assets/css/styles.css       design tokens + all styling
+assets/fonts/               woff2 files (SIL OFL — see LICENSE.md there)
 assets/js/config.js         ← your details go here
 assets/js/main.js           nav, reveals, Beirut clock, form
 assets/img/favicon.svg
@@ -70,9 +95,12 @@ assets/img/favicon.svg
 ## Design
 
 Warm Mediterranean — sand paper, ink brown, terracotta accent. Editorial serif
-display (Fraunces) over a clean sans (Inter), generous spacing, and motion kept
-subtle: a staggered headline reveal, scroll-triggered fades, a slow marquee.
-Everything respects `prefers-reduced-motion`.
+display (Fraunces) over a clean sans (Inter), with IBM Plex Mono as a narrow
+utility face for labels, indices, stack lines and data — never headlines, never
+body copy. It's the quiet signal that the people who designed this can build it
+too. Generous spacing, and motion kept subtle: a staggered headline reveal,
+scroll-triggered fades, a slow marquee. Everything respects
+`prefers-reduced-motion`.
 
 Full tokens and rules: [`.superdesign/design-system.md`](.superdesign/design-system.md).
 
@@ -85,9 +113,13 @@ build — publish the root directory as-is.
 Before going live: replace `assets/img/og.jpg` with a real social share image
 (1200 × 630) and set its absolute URL in the `og:image` meta tag.
 
+Serve the `assets/fonts/` directory with a long cache header (`max-age=31536000,
+immutable`) — the filenames are stable, and repeat visits then cost nothing.
+
 ## Accessibility & performance
 
 Skip link, visible focus rings, labelled form fields with inline errors,
 semantic landmarks, reduced-motion support, no layout shift, and no third-party
-JavaScript. The only external request is the Google Fonts stylesheet — self-host
-the two families if you want the page fully self-contained.
+JavaScript. **Zero external requests** — the three typefaces are self-hosted, so
+nothing leaks to a CDN and nothing can be blocked or throttled between your
+visitor and your site.

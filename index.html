@@ -14,10 +14,10 @@
 <meta property="og:image" content="assets/img/og.jpg" />
 <meta name="twitter:card" content="summary_large_image" />
 
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
-
+<!-- Fonts are self-hosted: no third-party request, nothing to block or throttle. -->
+<link rel="preload" href="assets/fonts/Fraunces-normal-300-900-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="preload" href="assets/fonts/Inter-normal-400-600-latin.woff2" as="font" type="font/woff2" crossorigin />
+<link rel="stylesheet" href="assets/css/fonts.css" />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
 </head>
@@ -145,6 +145,7 @@
         <div class="work-card__meta">
           <h3 class="work-card__title">Client Name</h3>
           <p class="work-card__desc">One line on what you built and what it changed.</p>
+          <p class="stack">Astro · Sanity · Cloudflare</p>
           <ul class="tags">
             <li>Web design</li>
             <li>Development</li>
@@ -153,6 +154,8 @@
       </article>
 
       Images: 4:3, ~1200×900, exported as .jpg or .webp into assets/img/work/
+      Stack line: what you actually built it with, separated by " · ". Non-technical
+      clients skim past it; the ones evaluating whether you can build take it seriously.
       ══════════════════════════════════════════════════════════════════════
     -->
 
@@ -165,6 +168,7 @@
         <div class="work-card__meta">
           <h3 class="work-card__title is-placeholder">Your first project</h3>
           <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+          <p class="stack is-placeholder">Tech stack</p>
         </div>
       </article>
 
@@ -176,6 +180,7 @@
         <div class="work-card__meta">
           <h3 class="work-card__title is-placeholder">Your second project</h3>
           <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+          <p class="stack is-placeholder">Tech stack</p>
         </div>
       </article>
 
@@ -187,6 +192,7 @@
         <div class="work-card__meta">
           <h3 class="work-card__title is-placeholder">Your third project</h3>
           <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+          <p class="stack is-placeholder">Tech stack</p>
         </div>
       </article>
 
@@ -198,6 +204,7 @@
         <div class="work-card__meta">
           <h3 class="work-card__title is-placeholder">Your fourth project</h3>
           <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
+          <p class="stack is-placeholder">Tech stack</p>
         </div>
       </article>
     </div>
@@ -496,6 +503,49 @@
 
       <p class="form__status" role="status" aria-live="polite"></p>
     </form>
+  </div>
+</section>
+
+<!-- ───────────────────────────── PERFORMANCE ─────────────────────────────
+     Real measurements of this page, not marketing numbers.
+     RE-MEASURE after adding project images — see README, "Keeping the
+     numbers honest". If you can't verify a number, delete the tile.
+─────────────────────────────────────────────────────────────────────── -->
+<section class="perf" aria-labelledby="perf-title">
+  <div class="container">
+    <p class="eyebrow" id="perf-title">Measured, not claimed</p>
+
+    <div class="perf__body">
+      <p class="perf__lead">
+        We talk a lot about fast sites, so here are this page's own numbers —
+        Google Lighthouse, mobile, on a throttled connection. It's the same
+        free test you can run on any site, including ours.
+      </p>
+
+      <dl class="perf__grid">
+        <div class="perf__stat">
+          <dd data-perf="lighthouse">95<span class="unit">/100</span></dd>
+          <dt>Lighthouse performance</dt>
+        </div>
+        <div class="perf__stat">
+          <dd data-perf="weight">278<span class="unit">KB</span></dd>
+          <dt>Transferred, first visit</dt>
+        </div>
+        <div class="perf__stat">
+          <dd data-perf="lcp">2.6<span class="unit">s</span></dd>
+          <dt>Largest paint</dt>
+        </div>
+        <div class="perf__stat">
+          <dd data-perf="thirdparty">0</dd>
+          <dt>Third-party requests</dt>
+        </div>
+      </dl>
+    </div>
+
+    <p class="perf__note">
+      No tracking scripts, no font CDN, no cookie banner — because there are no
+      cookies. Your site gets built the same way. Last measured 31 July 2026.
+    </p>
   </div>
 </section>
 

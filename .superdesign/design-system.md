@@ -62,7 +62,17 @@ Never place terracotta text on sand at small sizes; keep it to 18px+.
 - **Display** — Fraunces (variable, `SOFT 40–100`, `WONK 1`), weight 400–500,
   line-height 0.92–1.02, letter-spacing −0.02 to −0.035em
 - **Body** — Inter, 400/500/600, line-height 1.65
+- **Utility** — IBM Plex Mono 400, for eyebrows, sequence markers (01/02/03),
+  meta labels, stack lines and all measured data
 - Italic Fraunces in terracotta marks the one emphasised word per headline
+
+All three are self-hosted woff2 (SIL OFL). No font CDN — the page makes zero
+external requests, which is both a performance win and part of the pitch.
+
+**The mono is a scalpel, not a theme.** It exists so a technical visitor reads
+competence without the warmth being diluted for everyone else. It never touches
+headlines, body copy, buttons or navigation. If mono starts appearing in running
+text, the balance has tipped and the studio reads like every other agency.
 
 | Role | Size |
 | --- | --- |
@@ -71,7 +81,7 @@ Never place terracotta text on sand at small sizes; keep it to 18px+.
 | H3 | `clamp(1.35rem, 2.2vw, 1.85rem)` |
 | Lead | `clamp(1.08rem, 1.5vw, 1.4rem)` |
 | Body | `clamp(1rem, 1.05vw, 1.08rem)` |
-| Eyebrow / meta | `0.78rem`, uppercase, `0.16em` tracking |
+| Eyebrow / meta | `0.78rem` mono, uppercase, `0.1em` tracking |
 
 Measure caps: body 52ch, leads 42–46ch, section notes 52ch.
 
@@ -109,6 +119,11 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   by 1px rules, faint terracotta wash on hover
 - **Form** — sand panel on paper, paper inputs, terracotta focus ring at 13% alpha,
   inline errors under each field
+- **Stack line** — mono, `--fs-xs`, `--ink-faint`, sits between a project's
+  description and its tags: what it was actually built with, joined by " · "
+- **Performance strip** — the one place the page speaks in numbers. Mono
+  throughout, 2×2 stat grid, hairline rule above each tile, value above label.
+  Reads as instrumentation, not marketing.
 
 ---
 
@@ -117,6 +132,14 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
 - Never invent client names, testimonials, project counts or statistics.
   Empty states are designed to look intentional — leave them empty until real
   content exists.
+- **Every number on the page must be reproducible.** The performance strip
+  carries a measurement date; re-measure after any change to what loads. A
+  number that can't be verified gets deleted, not rounded up. This is the whole
+  reason the strip is persuasive.
+- Technical credibility is shown, not styled. Add evidence (measurements, stack
+  lines, specifics) rather than tech-looking decoration — no dark mode, terminal
+  motifs, grid overlays or acid accents. The audience is non-technical business
+  owners; the warmth is the differentiator.
 - WhatsApp is the primary conversion path; the form is the fallback. Both must
   be reachable from any screenful of the page.
 - Mobile-first reality check: readable at 390px, no horizontal scroll, tap

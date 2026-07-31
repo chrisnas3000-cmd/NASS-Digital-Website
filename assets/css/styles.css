@@ -20,6 +20,9 @@
   /* type */
   --serif: "Fraunces", "Iowan Old Style", Georgia, "Times New Roman", serif;
   --sans:  "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  /* Utility face. Labels, indices, data — never headlines, never body copy.
+     The quiet signal that the people who designed this can also build it. */
+  --mono:  "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 
   --fs-display: clamp(3.1rem, 12vw, 9.5rem);
   --fs-h2:      clamp(2.1rem, 5.6vw, 4.4rem);
@@ -126,9 +129,10 @@ p:last-child { margin-bottom: 0; }
   display: inline-flex;
   align-items: baseline;   /* keeps the dot on the first line when the label wraps */
   gap: 0.6rem;
+  font-family: var(--mono);
   font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: 0.16em;
+  font-weight: 400;
+  letter-spacing: 0.1em;   /* mono is already wide — less tracking than the sans version needed */
   text-transform: uppercase;
   color: var(--ink-soft);
   margin: 0 0 1.6rem;
@@ -284,6 +288,7 @@ p:last-child { margin-bottom: 0; }
   transform: translateY(-1px);
 }
 .wordmark__sub {
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -410,7 +415,7 @@ p:last-child { margin-bottom: 0; }
 .line__in {
   display: block;
   transform: translateY(105%);
-  animation: rise 1.15s var(--ease) forwards;
+  animation: rise 0.95s var(--ease) forwards;
 }
 .line:nth-child(2) .line__in { animation-delay: 0.12s; }
 @keyframes rise { to { transform: translateY(0); } }
@@ -421,7 +426,7 @@ p:last-child { margin-bottom: 0; }
   gap: clamp(2rem, 5vw, 4rem);
   align-items: end;
   opacity: 0;
-  animation: fadeUp 1s var(--ease) 0.5s forwards;
+  animation: fadeUp 0.8s var(--ease) 0.25s forwards;
 }
 @keyframes fadeUp {
   from { opacity: 0; transform: translateY(24px); }
@@ -453,7 +458,7 @@ p:last-child { margin-bottom: 0; }
   letter-spacing: 0.18em;
   text-transform: uppercase;
   opacity: 0;
-  animation: fadeUp 1s var(--ease) 1s forwards;
+  animation: fadeUp 0.8s var(--ease) 0.6s forwards;
 }
 .scroll-cue__line {
   width: 1px; height: 46px;
@@ -553,12 +558,13 @@ p:last-child { margin-bottom: 0; }
 .work-card__index {
   position: absolute;
   top: 1.1rem; left: 1.4rem;
-  font-family: var(--serif);
+  font-family: var(--mono);
   font-size: 0.95rem;
   letter-spacing: 0.1em;
   color: rgba(42, 35, 32, 0.42);
 }
 .work-card__hint {
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.18em;
   text-transform: uppercase;
@@ -566,7 +572,17 @@ p:last-child { margin-bottom: 0; }
 }
 
 .work-card__title { font-size: var(--fs-h3); margin-bottom: 0.5rem; }
-.work-card__desc { color: var(--ink-soft); max-width: 44ch; margin-bottom: 0.9rem; }
+.work-card__desc { color: var(--ink-soft); max-width: 44ch; margin-bottom: 0.75rem; }
+
+/* What it was actually built with. Skimmed past by most, read closely by the
+   people deciding whether this studio can build. */
+.stack {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.01em;
+  color: var(--ink-faint);
+  margin-bottom: 0.9rem;
+}
 
 .work-foot {
   margin-top: clamp(3rem, 6vw, 4.5rem);
@@ -592,7 +608,7 @@ p:last-child { margin-bottom: 0; }
 .service:hover { background: rgba(194, 96, 63, 0.035); }
 
 .service__num {
-  font-family: var(--serif);
+  font-family: var(--mono);
   font-size: 0.9rem;
   letter-spacing: 0.14em;
   color: var(--terracotta);
@@ -617,7 +633,7 @@ p:last-child { margin-bottom: 0; }
 .step__num {
   position: absolute;
   top: 0.9rem; left: 0;
-  font-family: var(--serif);
+  font-family: var(--mono);
   font-size: 0.85rem;
   letter-spacing: 0.14em;
   color: var(--terracotta);
@@ -703,6 +719,7 @@ p:last-child { margin-bottom: 0; }
 .contact__details dt {
   flex: none;
   width: 6.5rem;
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -796,6 +813,78 @@ p:last-child { margin-bottom: 0; }
 
 .form.is-sending button[type="submit"] { opacity: 0.6; pointer-events: none; }
 
+/* ─────────────── performance strip ─────────────── */
+/* The one place on the page that speaks in numbers. Mono throughout, so it
+   reads as instrumentation rather than marketing. */
+
+.perf {
+  position: relative;
+  z-index: 2;
+  background: var(--sand);
+  border-top: 1px solid var(--line-soft);
+  padding-block: clamp(4rem, 8vw, 6.5rem);
+}
+
+.perf__body {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr);
+  gap: clamp(2rem, 5vw, 4.5rem);
+  align-items: start;
+}
+
+.perf__lead {
+  font-size: var(--fs-sm);
+  color: var(--ink-soft);
+  max-width: 40ch;
+  margin: 0;
+}
+
+.perf__grid {
+  display: grid;
+  /* Fixed 2×2 — auto-fit orphaned the fourth tile on a row of its own. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(1.75rem, 3.5vw, 2.75rem);
+  margin: 0;
+}
+
+.perf__stat {
+  display: flex;
+  flex-direction: column-reverse;   /* value above label, DOM keeps dt→dd order */
+  gap: 0.4rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line);
+}
+.perf__stat dd {
+  font-family: var(--mono);
+  font-size: clamp(1.6rem, 3.2vw, 2.3rem);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  line-height: 1;
+  color: var(--ink);
+  margin: 0;
+}
+.perf__stat dd .unit {
+  font-size: 0.5em;
+  letter-spacing: 0.06em;
+  color: var(--ink-faint);
+  margin-left: 0.15em;
+}
+.perf__stat dt {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.06em;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.perf__note {
+  margin: clamp(2rem, 4vw, 3rem) 0 0;
+  font-size: var(--fs-sm);
+  color: var(--ink-faint);
+  max-width: 56ch;
+}
+
 /* ─────────────── footer ─────────────── */
 
 .footer {
@@ -821,7 +910,7 @@ p:last-child { margin-bottom: 0; }
   border-bottom: 1px solid rgba(244, 237, 228, 0.16);
 }
 .footer__cols h4 {
-  font-family: var(--sans);
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.16em;
@@ -846,6 +935,7 @@ p:last-child { margin-bottom: 0; }
   justify-content: space-between;
   gap: 0.75rem;
   padding-top: 1.6rem;
+  font-family: var(--mono);
   font-size: var(--fs-xs);
   color: rgba(244, 237, 228, 0.5);
 }
@@ -876,7 +966,7 @@ p:last-child { margin-bottom: 0; }
   .service { grid-template-columns: 3rem minmax(0, 1fr); }
   .service__tags { grid-column: 2; }
 
-  .studio, .contact__grid { grid-template-columns: 1fr; }
+  .studio, .contact__grid, .perf__body { grid-template-columns: 1fr; }
 }
 
 @media (max-width: 560px) {
