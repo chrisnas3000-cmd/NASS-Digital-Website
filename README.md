@@ -66,7 +66,12 @@ or delete that tile — never leave a stale one up.
 
 Current values were measured on 31 July 2026 with the hero ribbons on:
 Lighthouse mobile, simulated slow connection, median of three runs —
-92, 301 KB transferred, 2.7 s largest paint, 0 third-party requests.
+94, 301 KB transferred, 2.7 s largest paint, 0 third-party requests.
+
+Full Lighthouse, all categories: **Performance 94 · Accessibility 100 ·
+Best Practices 100 · SEO 100**. Run the audit without `--only-categories`
+to check all four; performance alone hides accessibility and SEO
+regressions.
 
 The hero background costs a couple of points: `off` measures 95 with 0 ms of
 blocking time, `ribbons` around 92-93. Re-measure if you change it.

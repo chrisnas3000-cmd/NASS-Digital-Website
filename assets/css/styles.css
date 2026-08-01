@@ -10,7 +10,8 @@
   --paper:       #FBF7F1;
   --ink:         #2A2320;
   --ink-soft:    #6E625A;
-  --ink-faint:   #A2958B;
+  --ink-faint:   #A2958B;  /* DECORATIVE ONLY — 2.5:1 on sand. Never for text
+                              a visitor has to read; use --ink-soft (5.1:1). */
   --terracotta:  #C2603F;   /* display only — large type, dots, marks (3.6:1 on sand, passes at 24px+) */
   --terracotta-ink: #A94E30; /* anything with small text on or in it (4.7:1 on sand, 5.2:1 under white) */
   --terracotta-d:#8F3E22;   /* hover / pressed */
@@ -1052,7 +1053,7 @@ p:last-child { margin-bottom: 0; }
 .perf__stat dd .unit {
   font-size: 0.5em;
   letter-spacing: 0.06em;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   margin-left: 0.15em;
 }
 .perf__stat dt {
@@ -1066,7 +1067,7 @@ p:last-child { margin-bottom: 0; }
 .perf__note {
   margin: clamp(2rem, 4vw, 3rem) 0 0;
   font-size: var(--fs-sm);
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   max-width: 56ch;
 }
 
@@ -1094,13 +1095,13 @@ p:last-child { margin-bottom: 0; }
   padding-bottom: clamp(2.5rem, 5vw, 4rem);
   border-bottom: 1px solid rgba(244, 237, 228, 0.16);
 }
-.footer__cols h4 {
+.footer__cols h3 {
   font-family: var(--mono);
   font-size: var(--fs-xs);
   font-weight: 500;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: rgba(244, 237, 228, 0.5);
+  color: rgba(244, 237, 228, 0.62);   /* 0.5 gave 4.42:1 on ink — under AA */
   margin-bottom: 1.1rem;
 }
 .footer__cols a {
@@ -1122,7 +1123,7 @@ p:last-child { margin-bottom: 0; }
   padding-top: 1.6rem;
   font-family: var(--mono);
   font-size: var(--fs-xs);
-  color: rgba(244, 237, 228, 0.5);
+  color: rgba(244, 237, 228, 0.62);   /* 0.5 gave 4.42:1 on ink — under AA */
 }
 .footer__base p { margin: 0; }
 

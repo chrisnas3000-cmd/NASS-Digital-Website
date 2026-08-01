@@ -47,9 +47,14 @@
   document.querySelectorAll("[data-contact]").forEach(function (el) {
     var entry = CONTACT[el.getAttribute("data-contact")];
     if (!entry || !entry.value) {
-      el.classList.add("is-placeholder");
-      el.setAttribute("title", "Add this in assets/js/config.js");
-      el.removeAttribute("href");
+      /* Swap the anchor for a span rather than stripping its href. An <a>
+         with no href is not a link — search engines flag it as uncrawlable
+         and assistive tech still announces it as one. */
+      var span = document.createElement("span");
+      span.className = el.className + " is-placeholder";
+      span.textContent = el.textContent;
+      span.setAttribute("title", "Add this in assets/js/config.js");
+      el.parentNode.replaceChild(span, el);
       return;
     }
     el.setAttribute("href", entry.href(entry.value));

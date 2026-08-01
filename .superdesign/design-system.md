@@ -47,7 +47,7 @@ Personal and tactile rather than cold-minimal.
 | `--paper` | `#FBF7F1` | alternating sections, inputs |
 | `--ink` | `#2A2320` | body text, footer background |
 | `--ink-soft` | `#6E625A` | secondary text |
-| `--ink-faint` | `#A2958B` | placeholders, meta labels |
+| `--ink-faint` | `#A2958B` | **decorative only** — 2.5:1 on sand, fails AA for any real text |
 | `--terracotta` | `#C2603F` | display only — large type, dots, marks |
 | `--terracotta-ink` | `#A94E30` | anything with small text on or in it: buttons, links, numbers |
 | `--terracotta-d` | `#8F3E22` | hover / pressed |
@@ -59,6 +59,12 @@ Terracotta is an accent, not a surface — one or two uses per viewport.
 Split by job, not by taste: `--terracotta` is 3.6:1 on sand, which clears the
 3:1 large-text floor and nothing else. Anything at body size — buttons, links,
 numbers — uses `--terracotta-ink` at 4.7:1 on sand and 5.2:1 under white.
+
+The same trap caught `--ink-faint`: it is a 2.5:1 wash meant for dashed
+placeholder frames, and it failed the moment it was used for readable text
+(the performance note and its unit labels). Text a visitor is expected to
+read uses `--ink-soft` (5.1:1) or darker — never `--ink-faint`. On the ink
+footer, meta text needs `rgba(244,237,228,0.62)`; 0.5 measures 4.42:1.
 
 ### Type
 
