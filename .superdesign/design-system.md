@@ -146,6 +146,41 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
 
 ---
 
+## 2b. Planned — featured work showcase (NOT BUILT)
+
+Decided, deliberately deferred. Adapted from a GSAP/React "CardSwap" reference:
+a stack of project cards in 3D perspective that cycles, one promoted to the
+front at a time.
+
+**Deferred because there is no real work to put in it.** Cycling through four
+placeholder slots reads as broken, where the static grid reads as a designed
+empty state. Build it when two or three real projects exist — not before.
+
+When it is built:
+
+- **Placement**: above the existing work grid, not replacing it. The grid stays
+  so every project is scannable at once; the stack is the featured moment. Goal
+  #1 is showing work convincingly, and a carousel alone hides three projects out
+  of four.
+- **Cards**: reuse `.work-card` tone — 4:3 media, radius 22px, warm gradient
+  fields, mono stack line. No new visual language.
+- **Motion**: cards offset on x/y with negative z and a slight skew for depth.
+  CSS 3D transforms and a small JS driver; no GSAP. Elastic overshoot is not
+  expressible as a cubic-bezier — use the CSS `linear()` easing function.
+- **Controls are mandatory, not optional**: visible previous/next, a pause
+  control, click-to-promote, and arrow-key support. WCAG 2.2.2 requires a pause
+  mechanism for anything auto-advancing past five seconds, and `pauseOnHover`
+  does not exist for keyboard or touch users.
+- **Cards behind the front one** are `inert` and out of the tab order, the same
+  rule as the menu panel.
+- Under `prefers-reduced-motion`, no auto-advance at all: it becomes a static
+  stack the visitor steps through.
+- One state variable drives order. The reference ran a fixed `setInterval`
+  against a ~4s timeline and only updated its order at the very end, so its own
+  demo delay of 4000ms let swaps overlap and fight.
+
+---
+
 ## 3. Rules
 
 - Never invent client names, testimonials, project counts or statistics.
