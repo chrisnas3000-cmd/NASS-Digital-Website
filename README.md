@@ -216,20 +216,35 @@ Full tokens and rules: [`.superdesign/design-system.md`](.superdesign/design-sys
 
 ## Deploying
 
-Drag the folder onto [Netlify Drop](https://app.netlify.com/drop), or point
-Vercel / Cloudflare Pages / GitHub Pages at this repo. There is nothing to
-build — publish the root directory as-is.
+There is nothing to build — publish the root directory as-is.
 
-**Before going live, set your domain in the link-preview tags.** `index.html`
-has three URLs pointing at `https://nassdigital.studio` — `og:url`,
-`og:image` and `twitter:image`. Replace that host with your real one.
+### GitHub Pages (what this repo is set up for)
+
+Repository → **Settings** → **Pages** → Source: **Deploy from a branch**,
+branch `claude/nass-digital-studio-site-qbxuuu`, folder `/ (root)` → **Save**.
+
+A minute or two later it is live at
+**https://chrisnas3000-cmd.github.io/NASS-Digital-Website/**
+
+`.nojekyll` sits in the root so Pages serves the files as they are instead of
+running them through Jekyll. Every path in `index.html` is relative, so the
+site works unchanged from a subdirectory like this one.
+
+Netlify Drop, Vercel and Cloudflare Pages all work the same way — point them
+at the repo, no build command, publish directory `/`.
+
+### When you buy a domain
+
+`index.html` has four absolute URLs pointing at the github.io address:
+`canonical`, `og:url`, `og:image` and `twitter:image`. Change the host in all
+four, and set the domain under Settings → Pages → Custom domain.
 
 This matters more than it looks. Most of this site will be shared as a
 WhatsApp forward, and link scrapers do not run JavaScript and cannot resolve
-a relative path — so with the placeholder domain in place, a forwarded link
-renders as a blank grey card. The image itself (`assets/img/og.jpg`,
-1200 × 630) is already there and on-brand; it just needs an address that
-resolves. Check it afterwards by sending yourself the link on WhatsApp.
+a relative path — so if those URLs are wrong, a forwarded link renders as a
+blank grey card. The image itself (`assets/img/og.jpg`, 1200 × 630) is
+already there and on-brand; it just needs an address that resolves. Check it
+by sending yourself the link on WhatsApp.
 
 Serve the `assets/fonts/` directory with a long cache header (`max-age=31536000,
 immutable`) — the filenames are stable, and repeat visits then cost nothing.
