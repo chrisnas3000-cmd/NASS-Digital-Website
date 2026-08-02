@@ -771,6 +771,22 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: 0.9rem;
 }
 
+/* Says how a project came to exist, when that is not "a client hired us".
+   It sits above the title, at the size the eye reaches first — a disclosure
+   that has to be hunted for is not a disclosure. */
+.flag {
+  display: inline-block;
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--blue-ink);
+  border: 1px solid rgba(23, 69, 126, 0.28);
+  border-radius: 999px;
+  padding: 0.2rem 0.7rem;
+  margin: 0 0 0.7rem;
+}
+
 .work-foot {
   margin-top: clamp(3rem, 6vw, 4.5rem);
   font-family: var(--serif);

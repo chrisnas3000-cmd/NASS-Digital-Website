@@ -153,6 +153,11 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   inline errors under each field
 - **Stack line** — mono, `--fs-xs`, `--ink-faint`, sits between a project's
   description and its tags: what it was actually built with, joined by " · "
+- **Provenance flag** (`.flag`) — a small mono pill in `--blue-ink` above a
+  work card's title, saying how the project came to exist when the answer is
+  not "a client hired us". Concept and speculative work carries it; commissioned
+  work does not. It sits above the title rather than in the footnotes because a
+  disclosure that has to be hunted for is not a disclosure.
 - **Hero ribbons** — three soft tapered ribbons, two blues and one gold,
   trailing the cursor on a rope constraint, drawn in canvas 2D with
   no library. Masked diagonally so they fade out over the headline and live in
@@ -225,6 +230,12 @@ When it is built:
 - Never invent client names, testimonials, project counts or statistics.
   Empty states are designed to look intentional — leave them empty until real
   content exists.
+- **Say how each project came to exist.** Concept and speculative work is
+  legitimate portfolio material — it is how a new studio gets taken seriously
+  — but only when it is labelled where the eye lands first, not in the small
+  print. Showing unlabelled spec work for a real, named business claims a
+  client relationship that never happened, which is the invented-testimonial
+  problem wearing a better suit.
 - **Every number on the page must be reproducible.** The performance strip
   carries a measurement date; re-measure after any change to what loads. A
   number that can't be verified gets deleted, not rounded up. This is the whole

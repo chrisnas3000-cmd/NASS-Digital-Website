@@ -204,8 +204,9 @@
       <p class="eyebrow">01 — Selected work</p>
       <h2 class="section__title">Every project starts<br />with a conversation.</h2>
       <p class="section__note">
-        A few of the sites we've designed and built. Each one shaped around a
-        real business, real customers and a real budget.
+        One concept so far, and room for what comes next. Everything here is
+        built around a real business in Beirut — the services it offers, the
+        hours it keeps, and the way its customers actually get in touch.
       </p>
     </div>
 
@@ -230,22 +231,40 @@
         </div>
       </article>
 
-      Images: 4:3, ~1200×900, exported as .jpg or .webp into assets/img/work/
+      Images: 4:3, ~1200×900, exported as WebP into assets/img/work/ — keep
+      each under ~60 KB. A 1200×900 JPEG runs about 67 KB; the same frame as
+      WebP is 41 KB for no visible difference, and this section is the
+      heaviest thing on the page.
       Stack line: what you actually built it with, separated by " · ". Non-technical
       clients skim past it; the ones evaluating whether you can build take it seriously.
       ══════════════════════════════════════════════════════════════════════
     -->
 
     <div class="work-grid">
-      <article class="work-card is-empty" data-reveal>
-        <div class="work-card__media work-card__media--a">
-          <span class="work-card__index">01</span>
-          <span class="work-card__hint">Project slot</span>
-        </div>
+      <!-- Self-initiated concept, and the card says so above the title rather
+           than in the small print. Teena'z Spa is a real business that has not
+           commissioned this; the live site carries the same disclaimer in its
+           footer. The flag comes off the day it becomes a commission. -->
+      <article class="work-card" data-reveal>
+        <a class="work-card__media" href="https://chrisnas3000-cmd.github.io/Claude-Chris/" target="_blank" rel="noopener">
+          <img src="assets/img/work/teenaz-spa.webp"
+               alt="Homepage of the Teena'z Spa concept site — a candlelit treatment room behind the headline “The evening belongs to you”"
+               loading="lazy" width="1200" height="900" />
+        </a>
         <div class="work-card__meta">
-          <h3 class="work-card__title is-placeholder">Your first project</h3>
-          <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
-          <p class="stack is-placeholder">Tech stack</p>
+          <p class="flag">Concept — self-initiated</p>
+          <h3 class="work-card__title">Teena'z Spa</h3>
+          <p class="work-card__desc">
+            A spa in Sodeco, Achrafieh that lives on Instagram. We designed the
+            site it doesn't have yet: fifteen treatments laid out plainly,
+            opening hours that answer the question people actually message to
+            ask, and booking straight through WhatsApp.
+          </p>
+          <p class="stack">Eleventy · Nunjucks · Self-hosted fonts · No framework</p>
+          <ul class="tags">
+            <li>Web design</li>
+            <li>Development</li>
+          </ul>
         </div>
       </article>
 
@@ -255,7 +274,7 @@
           <span class="work-card__hint">Project slot</span>
         </div>
         <div class="work-card__meta">
-          <h3 class="work-card__title is-placeholder">Your second project</h3>
+          <h3 class="work-card__title is-placeholder">Your next project</h3>
           <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
           <p class="stack is-placeholder">Tech stack</p>
         </div>
@@ -267,19 +286,7 @@
           <span class="work-card__hint">Project slot</span>
         </div>
         <div class="work-card__meta">
-          <h3 class="work-card__title is-placeholder">Your third project</h3>
-          <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
-          <p class="stack is-placeholder">Tech stack</p>
-        </div>
-      </article>
-
-      <article class="work-card is-empty" data-reveal>
-        <div class="work-card__media work-card__media--d">
-          <span class="work-card__index">04</span>
-          <span class="work-card__hint">Project slot</span>
-        </div>
-        <div class="work-card__meta">
-          <h3 class="work-card__title is-placeholder">Your fourth project</h3>
+          <h3 class="work-card__title is-placeholder">And the one after</h3>
           <p class="work-card__desc is-placeholder">Add the client name, one line about the work, and a screenshot.</p>
           <p class="stack is-placeholder">Tech stack</p>
         </div>
@@ -610,15 +617,15 @@
 
       <dl class="perf__grid">
         <div class="perf__stat">
-          <dd data-perf="lighthouse">92<span class="unit">/100</span></dd>
+          <dd data-perf="lighthouse">93<span class="unit">/100</span></dd>
           <dt>Lighthouse performance</dt>
         </div>
         <div class="perf__stat">
-          <dd data-perf="weight">311<span class="unit">KB</span></dd>
+          <dd data-perf="weight">353<span class="unit">KB</span></dd>
           <dt>Transferred, first visit</dt>
         </div>
         <div class="perf__stat">
-          <dd data-perf="lcp">2.7<span class="unit">s</span></dd>
+          <dd data-perf="lcp">2.9<span class="unit">s</span></dd>
           <dt>Largest paint</dt>
         </div>
         <div class="perf__stat">

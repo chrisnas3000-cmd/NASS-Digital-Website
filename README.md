@@ -61,10 +61,10 @@ that reliably measures 93. One lucky run is as dishonest as a made-up number,
 and one unlucky run will send you chasing a regression that isn't there.
 
 **When the spread is inside the noise, publish the floor, not the median.** The
-last three runs read 92 / 94 / 95; the tile says 92. The point of the rule is
-never to overstate, and a visitor who runs the test themselves should get at
-least the number you printed. Across six runs of this build the spread has been
-92–95, so 92 is the number essentially anyone will meet or beat.
+point of the rule is never to overstate: a visitor who runs the test themselves
+should get at least the number you printed. Earlier builds swung 92–95 across
+six runs, so the tile carried 92. The current build reads 93 three times out of
+three, so it carries 93.
 
 Then update the four `data-perf` values in `index.html` and the "Last measured"
 date in the note beneath them. If a number gets worse, publish the worse number
@@ -72,9 +72,13 @@ or delete that tile — never leave a stale one up.
 
 Current values were measured on 2 August 2026 with the hero ribbons on:
 Lighthouse mobile, simulated slow connection, three runs —
-92, 311 KB transferred, 2.7 s largest paint, 0 third-party requests.
-(Weight rose from 303 KB when the sticky mobile CTA and the phone field
-landed; that is real, so the tile moved with it.)
+93, 353 KB transferred, 2.9 s largest paint, 0 third-party requests.
+
+The weight has moved twice today and both moves were real: 303 → 311 KB when
+the sticky mobile CTA and phone field landed, then 311 → 353 KB for the first
+project screenshot. Largest paint went 2.7 → 2.9 s with it. Work images are
+the single heaviest thing on this page — that is the cost of having work to
+show, and it is worth paying, but pay it in WebP.
 
 Full Lighthouse, all categories: **Performance 93 · Accessibility 100 ·
 Best Practices 100 · SEO 100**. Run the audit without `--only-categories`
@@ -84,8 +88,13 @@ regressions.
 The hero background costs a couple of points: `off` measures 95 with 0 ms of
 blocking time, `ribbons` around 92-93. Re-measure if you change it.
 
-Adding four project screenshots will push the weight up. Export them as WebP at
-1200 × 900 and keep each under ~120 KB, and the score should hold.
+Each further project screenshot costs about 40 KB. Export them as **WebP** at
+1200 × 900 and keep each under ~60 KB and the score should hold. The Teena'z
+Spa frame was 67 KB as JPEG and 41 KB as WebP with no visible difference —
+the JPEG alone dropped the score 3 points, so the format is not a detail.
+
+No image tooling is needed for the conversion: load the JPEG in a browser,
+draw it to a `<canvas>`, and call `canvas.toDataURL('image/webp', 0.82)`.
 
 ## The hero background
 
@@ -180,13 +189,29 @@ button and the socials inside read from `config.js` like everywhere else.
 
 ## Adding your work
 
-The Work section ships with four **empty project slots** — designed to look
-intentional while they wait, not broken.
+The Work section holds one real card and two **empty project slots** — designed
+to look intentional while they wait, not broken.
 
 1. Export a screenshot at roughly **1200 × 900** (4:3) into `assets/img/work/`
 2. Open `index.html`, find the `HOW TO ADD A REAL PROJECT` comment above the grid
 3. Replace one `<article class="work-card is-empty">` block with the real-project
    markup shown in that comment
+
+### Concept work must say so
+
+The Teena'z Spa card carries a `<p class="flag">Concept — self-initiated</p>`
+above its title. That is not decoration and it is not optional.
+
+Teena'z Spa is a real business in Sodeco that has not commissioned this site.
+Showing it unlabelled would claim a client relationship that doesn't exist —
+the same line we refuse to cross with invented testimonials and made-up
+project counts. The flag sits above the title at the size the eye reaches
+first, because **a disclosure you have to hunt for is not a disclosure**. The
+live concept carries the same statement in its own footer.
+
+Use the flag for anything not commissioned by a paying client — concepts,
+speculative redesigns, personal projects. Remove it the day the work becomes
+a commission, and not before.
 
 There's also a commented-out testimonials section further down. Uncomment it
 once you have a real quote — one true sentence beats five invented ones.
