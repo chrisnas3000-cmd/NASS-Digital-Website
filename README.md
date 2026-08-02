@@ -66,7 +66,7 @@ or delete that tile — never leave a stale one up.
 
 Current values were measured on 31 July 2026 with the hero ribbons on:
 Lighthouse mobile, simulated slow connection, median of three runs —
-93, 302 KB transferred, 2.7 s largest paint, 0 third-party requests.
+93, 303 KB transferred, 2.7 s largest paint, 0 third-party requests.
 
 Full Lighthouse, all categories: **Performance 93 · Accessibility 100 ·
 Best Practices 100 · SEO 100**. Run the audit without `--only-categories`
@@ -152,7 +152,9 @@ assets/fonts/               woff2 files (SIL OFL — see LICENSE.md there)
 assets/js/config.js         ← your details go here
 assets/js/hero-background.js  the interactive hero ribbons
 assets/js/main.js           nav, reveals, Beirut clock, form
-assets/img/favicon.svg
+assets/img/logo.svg         the N mark, standalone
+assets/img/favicon.svg      the mark reversed out of navy, for browser tabs
+assets/img/apple-touch-icon.png
 .superdesign/design-system.md   design system, for Superdesign / future work
 ```
 

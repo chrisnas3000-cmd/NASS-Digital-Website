@@ -279,26 +279,32 @@ p:last-child { margin-bottom: 0; }
 
 .wordmark {
   display: inline-flex;
-  align-items: baseline;
-  gap: 0.1rem;
+  align-items: center;
+  gap: 0.55rem;
   text-decoration: none;
   line-height: 1;
+  color: var(--ink);
 }
+
+/* The mark replaces the old gold dot separator — one gold element in the
+   lockup, not two. */
+.wordmark__mark {
+  width: 26px;
+  height: 26px;
+  flex: none;
+  transition: transform 0.5s var(--ease);
+}
+.wordmark:hover .wordmark__mark { transform: rotate(-8deg); }
 .wordmark__name {
   font-family: var(--serif);
   font-size: 1.4rem;
   font-weight: 600;
   letter-spacing: -0.01em;
 }
-.wordmark__dot {
-  width: 6px; height: 6px;
-  border-radius: 50%;
-  background: var(--gold);
-  margin-inline: 0.15rem 0.55rem;
-  transform: translateY(-1px);
-}
 .wordmark__sub {
   font-family: var(--mono);
+  padding-left: 0.55rem;
+  border-left: 1px solid var(--line);
   font-size: var(--fs-xs);
   letter-spacing: 0.14em;
   text-transform: uppercase;
@@ -1168,7 +1174,6 @@ p:last-child { margin-bottom: 0; }
   /* The Menu/Close toggle is wider than the icon it replaced; drop the
      wordmark's second line rather than let it wrap. */
   .wordmark__sub { display: none; }
-  .wordmark__dot { margin-inline: 0.15rem 0; }
 
   .hero { min-height: auto; padding-top: 8rem; }
   .contact__details > div { flex-direction: column; gap: 0.2rem; }

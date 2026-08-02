@@ -20,6 +20,7 @@
 <link rel="stylesheet" href="assets/css/fonts.css" />
 <link rel="stylesheet" href="assets/css/styles.css" />
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png" />
 </head>
 <body>
 
@@ -31,7 +32,16 @@
 <header class="nav" id="nav">
   <div class="nav__inner container">
     <a class="wordmark" href="#top" aria-label="NASS Digital Studio — home">
-      <span class="wordmark__name">NASS</span><span class="wordmark__dot" aria-hidden="true"></span>
+      <!-- Inline, not <img>: it inherits currentColor, costs no request, and
+           stays crisp at any size. -->
+      <svg class="wordmark__mark" viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+        <g fill="none" stroke-linecap="round">
+          <path d="M8 7.5 V24.5" stroke="currentColor" stroke-width="5"/>
+          <path d="M24 7.5 V24.5" stroke="currentColor" stroke-width="5"/>
+          <path d="M8 8.5 L24 23.5" stroke="var(--gold)" stroke-width="4.5"/>
+        </g>
+      </svg>
+      <span class="wordmark__name">NASS</span>
       <span class="wordmark__sub">Digital Studio</span>
     </a>
 
@@ -577,7 +587,7 @@
           <dt>Lighthouse performance</dt>
         </div>
         <div class="perf__stat">
-          <dd data-perf="weight">302<span class="unit">KB</span></dd>
+          <dd data-perf="weight">303<span class="unit">KB</span></dd>
           <dt>Transferred, first visit</dt>
         </div>
         <div class="perf__stat">

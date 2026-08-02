@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="NASS">
+  <!--
+    NASS means people. The mark is two figures — the N's stems, capped round
+    like heads — joined by the diagonal that makes them read as a letter.
+    Navy for the people, gold for the thing that connects them.
+
+    Drawn on a 32-unit grid so every edge lands on a whole or half pixel at
+    16px and 32px, which is where a favicon actually lives.
+  -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M8 7.5 V24.5" stroke="#122238" stroke-width="5"/>
+    <path d="M24 7.5 V24.5" stroke="#122238" stroke-width="5"/>
+    <path d="M8 8.5 L24 23.5" stroke="#C9A227" stroke-width="4.5"/>
+  </g>
+</svg>

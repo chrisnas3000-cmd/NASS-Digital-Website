@@ -159,6 +159,14 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   numbered rows rise out of their masks from 240ms at 60ms intervals. Closing
   reverses the order so the panel leaves before its backing layers. The toggle
   cycles Menu/Close in a 1em window and rotates a + into an x.
+- **Logo mark** — the letter N built from two navy stems capped round like
+  figures, joined by a gold diagonal. NASS means people: the stems are the
+  people, the gold is what connects them. Drawn on a 32-unit grid so edges land
+  on whole pixels at 16 and 32px, and verified legible at 16px before shipping.
+  Inline SVG in the nav so it inherits `currentColor` and costs no request;
+  reversed out of a navy rounded square for the favicon, because a thin mark on
+  a transparent ground vanishes against dark browser chrome. It replaced the
+  gold dot in the wordmark — one gold element in the lockup, not two.
 - **Performance strip** — the one place the page speaks in numbers. Mono
   throughout, 2×2 stat grid, hairline rule above each tile, value above label.
   Reads as instrumentation, not marketing.
