@@ -7,10 +7,13 @@
 window.NASS_CONFIG = {
 
   /* WhatsApp number in international format, digits only — no +, no spaces.
-     Lebanon example: 96170123456
      Every "WhatsApp us" button on the page uses this.
-     While it is empty, those buttons scroll to the contact form instead. */
-  WHATSAPP: "",
+     While it is empty, those buttons scroll to the contact form instead.
+
+     Note the missing 0: locally this number is 03 714 032, but the leading
+     zero is Lebanon's national dialling prefix and is dropped when the
+     country code goes on the front. 96103714032 would be rejected. */
+  WHATSAPP: "9613714032",
 
   /* Shown in the contact block and the footer. */
   EMAIL: "",
