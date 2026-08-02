@@ -1,5 +1,5 @@
 /* ══════════════════════════════════════════════════════════════════════
-   Hero background — warm ribbons that trail the cursor.
+   Hero background — ribbons that trail the cursor.
 
    The idea is borrowed from a neon three.js "tubes" effect; the execution
    is not. Hand-written canvas 2D in the studio's own palette: no
@@ -19,8 +19,10 @@
 (function (global) {
   "use strict";
 
-  /* Palette as raw channels, so alpha can vary per stroke. */
-  var WARM = ["194, 96, 63", "169, 78, 48", "178, 126, 97"];
+  /* Palette as raw channels, so alpha can vary per stroke. Two blues and a
+     gold — the gold ribbon is the only warm thing on the page above the
+     footer, which is what stops the hero reading as cold. */
+  var PALETTE = ["27, 79, 143", "23, 69, 126", "201, 162, 39"];
 
   var COUNT = 3;    /* ribbons */
   var NODES = 22;   /* points per ribbon */
@@ -37,7 +39,7 @@
     for (var i = 0; i < COUNT; i++) {
       strands.push({
         nodes: [],
-        colour: WARM[i],
+        colour: PALETTE[i],
         ease: 0.075 + i * 0.012,
         width: 108 - i * 16,
         angle: (i / COUNT) * Math.PI * 2,
@@ -85,8 +87,10 @@
 
         /* Two passes — wide and faint, then narrow and stronger — give a
            soft edge without the cost of a blur filter. */
-        paint(s, 1.65, 0.045, t);
-        paint(s, 1.00, 0.085, t);
+        /* Slightly stronger than the warm palette needed: blue on a cool
+           ground has less separation than terracotta had on sand. */
+        paint(s, 1.65, 0.055, t);
+        paint(s, 1.00, 0.105, t);
       });
 
       ctx.globalCompositeOperation = "source-over";

@@ -66,9 +66,9 @@ or delete that tile — never leave a stale one up.
 
 Current values were measured on 31 July 2026 with the hero ribbons on:
 Lighthouse mobile, simulated slow connection, median of three runs —
-94, 301 KB transferred, 2.7 s largest paint, 0 third-party requests.
+93, 302 KB transferred, 2.7 s largest paint, 0 third-party requests.
 
-Full Lighthouse, all categories: **Performance 94 · Accessibility 100 ·
+Full Lighthouse, all categories: **Performance 93 · Accessibility 100 ·
 Best Practices 100 · SEO 100**. Run the audit without `--only-categories`
 to check all four; performance alone hides accessibility and SEO
 regressions.
@@ -81,8 +81,8 @@ Adding four project screenshots will push the weight up. Export them as WebP at
 
 ## The hero background
 
-An interactive canvas sits behind the hero: three soft terracotta ribbons that
-trail the cursor, hand-written in canvas 2D with no dependencies and no
+An interactive canvas sits behind the hero: three soft ribbons — two blues and
+a gold — that trail the cursor, hand-written in canvas 2D with no dependencies and no
 third-party request. Toggle it in `assets/js/config.js`:
 
 ```js
@@ -108,8 +108,8 @@ ribbons bigger, wider or more numerous, measure again.
 
 ## The menu
 
-Under 900px the nav collapses into a staggered panel: two warm layers slide in
-from the right, the paper panel lands on top of them, then the numbered items
+Under 900px the nav collapses into a staggered panel: a gold layer then a pale
+blue one slide in from the right, the paper panel lands on top of them, then the numbered items
 rise out of their masks. It is CSS transforms and `transition-delay` — no
 animation library.
 
@@ -158,7 +158,9 @@ assets/img/favicon.svg
 
 ## Design
 
-Warm Mediterranean — sand paper, ink brown, terracotta accent. Editorial serif
+Blue, white and gold — a cool off-white ground, deep navy ink, brand blue doing
+the structural work and gold reserved for display type and marks (it cannot
+carry small text on a light ground without failing contrast). Editorial serif
 display (Fraunces) over a clean sans (Inter), with IBM Plex Mono as a narrow
 utility face for labels, indices, stack lines and data — never headlines, never
 body copy. It's the quiet signal that the people who designed this can build it

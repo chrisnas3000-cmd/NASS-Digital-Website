@@ -31,40 +31,54 @@ process → studio/trust → contact → footer.
 
 ---
 
-## 2. Visual direction — "Warm Mediterranean"
+## 2. Visual direction — "Blue, white and gold"
 
-Sand paper and ink brown with a terracotta accent, a quiet olive for status.
-Editorial serif display against a clean sans body. Print-magazine restraint:
-huge type, wide margins, thin rules, a fine paper grain over everything.
-Personal and tactile rather than cold-minimal.
+A cool off-white ground, deep navy ink, a brand blue doing all the structural
+work, and gold reserved for display. Editorial serif display against a clean
+sans body. Print-magazine restraint: huge type, wide margins, thin rules, a
+fine grain over everything.
+
+**Gold is the constraint that shapes the whole system.** It is a mid-luminance
+colour: on a light ground even a dark antique gold reaches only 4.4:1, under
+AA. So gold never carries text below display size and never sits behind small
+white text. Blue takes every job that involves reading — buttons, links,
+numbers, form focus. Gold gets the hero's italic word, the wordmark dot, the
+marquee dots, the promise rules, one menu layer, one work slot, and the
+footer's link hover, where it reaches 9.6:1 against navy. That division is
+what keeps the page from looking like a bank.
 
 ### Colour
 
 | Token | Value | Use |
 | --- | --- | --- |
-| `--sand` | `#F4EDE4` | page background |
-| `--sand-deep` | `#EDE3D6` | image placeholders |
-| `--paper` | `#FBF7F1` | alternating sections, inputs |
-| `--ink` | `#2A2320` | body text, footer background |
-| `--ink-soft` | `#6E625A` | secondary text |
-| `--ink-faint` | `#A2958B` | **decorative only** — 2.5:1 on sand, fails AA for any real text |
-| `--terracotta` | `#C2603F` | display only — large type, dots, marks |
-| `--terracotta-ink` | `#A94E30` | anything with small text on or in it: buttons, links, numbers |
-| `--terracotta-d` | `#8F3E22` | hover / pressed |
-| `--olive` | `#6B7A5A` | availability dot, success state |
-| `--line` | `rgba(42,35,32,0.14)` | rules and borders |
-| `--line-soft` | `rgba(42,35,32,0.08)` | section dividers |
+| `--sand` | `#F2F6FB` | page ground — a cool off-white, never pure white |
+| `--sand-deep` | `#E3EBF5` | image placeholders |
+| `--paper` | `#FFFFFF` | alternating sections, inputs |
+| `--ink` | `#122238` | deep navy: body text, footer ground (14.8:1) |
+| `--ink-soft` | `#4C5C71` | secondary text (6.3:1) |
+| `--ink-faint` | `#93A2B5` | **decorative only** — 2.4:1, fails AA for any real text |
+| `--blue` | `#1B4F8F` | brand blue, display and large use (7.6:1) |
+| `--blue-ink` | `#17457E` | anything with small text on or in it: buttons, links, numbers (8.8:1 / 9.6:1 under white) |
+| `--blue-d` | `#123A6E` | hover / pressed |
+| `--gold` | `#C9A227` | **display only** — 2.2:1 on white. Marks, dots, and the navy footer |
+| `--gold-ink` | `#A67F12` | the one gold clearing 3:1 for display type (3.4:1) — the hero italic |
+| `--olive` | `#2E7D5B` | availability dot, success state |
+| `--line` | `rgba(18,34,56,0.14)` | rules and borders |
+| `--line-soft` | `rgba(18,34,56,0.08)` | section dividers |
 
-Terracotta is an accent, not a surface — one or two uses per viewport.
-Split by job, not by taste: `--terracotta` is 3.6:1 on sand, which clears the
-3:1 large-text floor and nothing else. Anything at body size — buttons, links,
-numbers — uses `--terracotta-ink` at 4.7:1 on sand and 5.2:1 under white.
+Split every accent by job, not by taste. Three tokens have now failed this
+test in turn, always the same way — a colour picked for looks, then used for
+text it could not carry:
 
-The same trap caught `--ink-faint`: it is a 2.5:1 wash meant for dashed
-placeholder frames, and it failed the moment it was used for readable text
-(the performance note and its unit labels). Text a visitor is expected to
-read uses `--ink-soft` (5.1:1) or darker — never `--ink-faint`. On the ink
-footer, meta text needs `rgba(244,237,228,0.62)`; 0.5 measures 4.42:1.
+- `--blue` clears 7.6:1 so it is safe anywhere, but `--blue-ink` is the one to
+  reach for by default on buttons and links.
+- `--gold` is 2.2:1 on the ground. It fails even the 3:1 large-text floor, so
+  it is decoration only. `--gold-ink` at 3.4:1 is display-size or larger.
+- `--ink-faint` is a 2.4:1 wash for dashed placeholder frames. Readable text
+  uses `--ink-soft` or darker.
+
+On the navy footer, light meta text needs `rgba(242,246,251,0.66)`; anything
+near 0.5 lands just under AA.
 
 ### Type
 
@@ -73,7 +87,7 @@ footer, meta text needs `rgba(244,237,228,0.62)`; 0.5 measures 4.42:1.
 - **Body** — Inter, 400/500/600, line-height 1.65
 - **Utility** — IBM Plex Mono 400, for eyebrows, sequence markers (01/02/03),
   meta labels, stack lines and all measured data
-- Italic Fraunces in terracotta marks the one emphasised word per headline
+- Italic Fraunces in `--gold-ink` marks the one emphasised word per headline
 
 All three are self-hosted woff2 (SIL OFL). No font CDN — the page makes zero
 external requests, which is both a performance win and part of the pitch.
@@ -105,7 +119,9 @@ Measure caps: body 52ch, leads 42–46ch, section notes 52ch.
 ### Texture
 
 - Fine SVG `feTurbulence` grain, fixed, `opacity 0.4`, `mix-blend-mode: multiply`
-- One soft terracotta radial glow, top-right of the hero, slowly drifting
+- One soft blue radial glow, top-right of the hero, slowly drifting. It was
+  briefly a blue-to-gold fade and read as a grey-yellow haze — gold works as a
+  small bright mark, not as a wash over a cool ground.
 - No drop shadows anywhere — depth comes from tone and rules
 
 ### Motion
@@ -120,22 +136,25 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
 
 ### Components
 
-- **Buttons** — pill, 1px border; solid = terracotta on `#FFF6EF`; ghost = hairline border
+- **Buttons** — pill, 1px border; solid = `--blue-ink` under white; ghost = hairline border
 - **Tags** — pill outlines, `--fs-xs`, `--ink-soft`
 - **Work cards** — 4:3 media (max 480px tall), radius 22px, meta below; empty
-  slots use warm gradient fields with a dashed border, never grey boxes
+  slots use soft gradient fields — three blues and one gold — with a dashed
+  border, never grey boxes
 - **Service rows** — three columns (`5rem` number / body / `15rem` tags), divided
-  by 1px rules, faint terracotta wash on hover
-- **Form** — sand panel on paper, paper inputs, terracotta focus ring at 13% alpha,
+  by 1px rules, faint blue wash on hover
+- **Form** — tinted panel on white, white inputs, blue focus ring at 16% alpha,
   inline errors under each field
 - **Stack line** — mono, `--fs-xs`, `--ink-faint`, sits between a project's
   description and its tags: what it was actually built with, joined by " · "
-- **Hero ribbons** — three soft tapered ribbons in terracotta, deep terracotta
-  and clay, trailing the cursor on a rope constraint, drawn in canvas 2D with
+- **Hero ribbons** — three soft tapered ribbons, two blues and one gold,
+  trailing the cursor on a rope constraint, drawn in canvas 2D with
   no library. Masked diagonally so they fade out over the headline and live in
-  the open space to its right. Alpha stays at 0.045–0.085 so they read as
-  atmosphere, never as an object competing with the type.
-- **Staggered menu** (under 900px) — two warm layers (terracotta, sand-deep)
+  the open space to its right. They read as
+  atmosphere, never as an object competing with the type. Alpha runs
+  0.055–0.105, a touch stronger than the warm palette needed: blue has less
+  separation from a cool ground than terracotta had from sand.
+- **Staggered menu** (under 900px) — two layers (gold, then pale blue)
   slide in from the right at 0ms and 70ms, the paper panel lands at 140ms, then
   numbered rows rise out of their masks from 240ms at 60ms intervals. Closing
   reverses the order so the panel leaves before its backing layers. The toggle
