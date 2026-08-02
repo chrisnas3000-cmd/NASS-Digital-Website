@@ -265,6 +265,7 @@ p:last-child { margin-bottom: 0; }
 .wordmark {
   display: inline-flex;
   align-items: center;
+  min-height: 44px;      /* the lockup is only 26px tall — pad the target, not the mark */
   gap: 0.55rem;
   text-decoration: none;
   line-height: 1;
@@ -332,7 +333,7 @@ p:last-child { margin-bottom: 0; }
   display: none;
   align-items: center;
   gap: 0.55rem;
-  height: 42px;
+  height: 44px;
   padding: 0 0.9rem;
   background: none;
   border: 1px solid var(--line);
@@ -493,12 +494,14 @@ p:last-child { margin-bottom: 0; }
   gap: 0.5rem 1.5rem;
 }
 .menu__socials a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: var(--mono);
   font-size: var(--fs-xs);
   letter-spacing: 0.06em;
   color: var(--ink-soft);
   text-decoration: none;
-  padding-block: 0.35rem;
 }
 .menu__socials a:hover { color: var(--blue-ink); }
 .menu__socials a.is-placeholder { color: var(--ink-faint); }
@@ -1103,11 +1106,12 @@ p:last-child { margin-bottom: 0; }
   margin-bottom: 1.1rem;
 }
 .footer__cols a {
-  display: block;
+  display: flex;
+  align-items: center;
+  min-height: 44px;          /* thumb-sized: these are the links people leave on */
   font-size: var(--fs-sm);
   text-decoration: none;
   color: rgba(242, 246, 251, 0.85);
-  padding-block: 0.32rem;
   width: fit-content;
   transition: color 0.25s, transform 0.35s var(--ease);
 }
@@ -1125,6 +1129,34 @@ p:last-child { margin-bottom: 0; }
 }
 .footer__base p { margin: 0; }
 
+/* ─────────────── sticky mobile call-to-action ───────────────
+   On a phone the contact section sits ten screens down. Without this,
+   everyone who decides "yes" somewhere in the middle of the page has to
+   scroll for it. Desktop keeps the nav button in view instead, so this is
+   mobile-only — see the media query at the foot of this file. */
+
+.callbar {
+  display: none;
+  position: fixed;
+  z-index: 60;
+  left: 0; right: 0; bottom: 0;
+  padding: 0.7rem var(--gutter);
+  /* Clear the iPhone home indicator rather than sitting under it. */
+  padding-bottom: max(0.7rem, env(safe-area-inset-bottom));
+  background: rgba(242, 246, 251, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-top: 1px solid var(--line);
+  transform: translateY(110%);
+  transition: transform 0.4s var(--ease);
+}
+.callbar.is-up { transform: none; }
+.callbar .btn { width: 100%; }
+
+/* The menu panel already traps focus and locks the page; the bar just needs
+   to get out from under it. A sibling selector keeps this out of the JS. */
+.nav.is-menu-open ~ .callbar { transform: translateY(110%); }
+
 /* ─────────────── reveal on scroll ─────────────── */
 
 [data-reveal] {
@@ -1140,8 +1172,20 @@ p:last-child { margin-bottom: 0; }
 @media (max-width: 900px) {
   .nav__links { display: none; }
   .nav__toggle { display: inline-flex; }
-  .nav__actions .btn span { display: none; }
-  .nav__actions .btn { padding: 0.6rem; width: 40px; height: 40px; }
+
+  /* The label is hidden from sight, not from the accessibility tree.
+     `display: none` would drop it out of the accessible name computation
+     and leave an unnamed link — the SVG beside it is aria-hidden, so there
+     would be nothing left to announce. */
+  .nav__actions .btn span {
+    position: absolute;
+    width: 1px; height: 1px;
+    margin: -1px; padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+  .nav__actions .btn { padding: 0; width: 44px; height: 44px; }
 
   .hero__foot { grid-template-columns: 1fr; align-items: start; }
   .hero__cta { justify-content: flex-start; }
@@ -1151,6 +1195,18 @@ p:last-child { margin-bottom: 0; }
   .service__tags { grid-column: 2; }
 
   .studio, .contact__grid, .perf__body { grid-template-columns: 1fr; }
+
+  .callbar { display: block; }
+}
+
+/* iOS Safari zooms the whole page when a focused field is under 16px, and
+   never zooms back out — the form ends up off-screen sideways for the rest
+   of the visit. Keyed to the pointer, not the width: an iPad in landscape is
+   wider than any sensible breakpoint and zooms just the same. */
+@media (pointer: coarse) {
+  .form input,
+  .form textarea,
+  .form select { font-size: 16px; }
 }
 
 @media (max-width: 560px) {

@@ -173,6 +173,12 @@ Easing `cubic-bezier(0.22, 1, 0.36, 1)` throughout.
   reversed out of a navy rounded square for the favicon, because a thin mark on
   a transparent ground vanishes against dark browser chrome. It replaced the
   gold dot in the wordmark — one gold element in the lockup, not two.
+- **Sticky call-to-action bar** (`.callbar`, under 900px) — a translucent
+  blurred strip at the foot of the screen holding one full-width WhatsApp
+  button. It rises after the hero and drops from the contact section onward,
+  so it never covers the form's own button or the footer. Clears the iPhone
+  home indicator with `env(safe-area-inset-bottom)`. Desktop does not get it:
+  the nav button is already in view there.
 - **Performance strip** — the one place the page speaks in numbers. Mono
   throughout, 2×2 stat grid, hairline rule above each tile, value above label.
   Reads as instrumentation, not marketing.
@@ -231,8 +237,18 @@ When it is built:
   owners; the warmth is the differentiator.
 - WhatsApp is the primary conversion path; the form is the fallback. Both must
   be reachable from any screenful of the page.
-- Mobile-first reality check: readable at 390px, no horizontal scroll, tap
-  targets ≥ 44px.
+- **The phone is the main case, not the fallback** — around 90% of visits.
+  Readable at 390px, no horizontal scroll, tap targets ≥ 44px, and a primary
+  action reachable from anywhere in the page rather than only at the bottom
+  of it. Measure it on a phone viewport; a desktop audit cannot see most of
+  this. Two failures got through a 100/100 Lighthouse accessibility score
+  purely because the audit ran at desktop width:
+  - form fields under 16px, which make iOS Safari zoom the page on focus and
+    never zoom back — key the fix to `pointer: coarse`, not to a width, or
+    iPad landscape slips through at 1194px
+  - a label hidden with `display: none` on a button whose only other content
+    is an `aria-hidden` icon, which leaves an unnamed link. Hide labels
+    off-screen with `clip-path`, never with `display: none`.
 - Anything that opens over the page — menus, dialogs — must be `inert` and
   hidden from screen readers when closed, trap Tab while open, close on Escape,
   return focus to whatever opened it, and lock the page behind it. A panel that

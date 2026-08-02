@@ -7,12 +7,28 @@
 <meta name="description" content="NASS Digital Studio is a Beirut-based web design studio. We design and build websites made for people — warm, fast and made to be used." />
 <meta name="theme-color" content="#F2F6FB" />
 
+<!-- ── Link preview ────────────────────────────────────────────────────────
+     This is what people see when your link is forwarded on WhatsApp, which
+     is how most of this site will actually be shared.
+
+     ⚠ ONE THING TO DO BEFORE LAUNCH: replace https://nassdigital.studio in
+     the three URLs below with your real domain. Scrapers do not run
+     JavaScript and cannot resolve a relative path, so a relative og:image
+     renders as a blank grey card no matter how good the picture is.
+──────────────────────────────────────────────────────────────────────── -->
 <meta property="og:type" content="website" />
+<meta property="og:site_name" content="NASS Digital Studio" />
+<meta property="og:locale" content="en" />
+<meta property="og:url" content="https://nassdigital.studio/" />
 <meta property="og:title" content="NASS Digital Studio — Websites made for people." />
 <meta property="og:description" content="A Beirut-based web design studio. We design and build websites made for people." />
-<!-- TODO: add your own social share image at assets/img/og.jpg and set the absolute URL below -->
-<meta property="og:image" content="assets/img/og.jpg" />
+<meta property="og:image" content="https://nassdigital.studio/assets/img/og.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:type" content="image/jpeg" />
+<meta property="og:image:alt" content="NASS Digital Studio — Websites made for people. Beirut, Lebanon." />
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:image" content="https://nassdigital.studio/assets/img/og.jpg" />
 
 <!-- Fonts are self-hosted: no third-party request, nothing to block or throttle. -->
 <link rel="preload" href="assets/fonts/Fraunces-normal-300-900-latin.woff2" as="font" type="font/woff2" crossorigin />
@@ -507,6 +523,15 @@
         <p class="field__err" data-err-for="email"></p>
       </div>
 
+      <!-- WhatsApp is the channel this studio actually replies on, so ask for
+           the number. type=tel + inputmode=tel opens the keypad, not the
+           alphabet. Optional: never make a phone number the price of asking. -->
+      <div class="field">
+        <label for="phone">WhatsApp number <span class="opt">(optional — fastest way to reach you)</span></label>
+        <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+961 70 123 456" />
+        <p class="field__err" data-err-for="phone"></p>
+      </div>
+
       <div class="field">
         <label for="business">Business <span class="opt">(optional)</span></label>
         <input id="business" name="business" type="text" autocomplete="organization" placeholder="Name of your business" />
@@ -582,7 +607,7 @@
           <dt>Lighthouse performance</dt>
         </div>
         <div class="perf__stat">
-          <dd data-perf="weight">303<span class="unit">KB</span></dd>
+          <dd data-perf="weight">310<span class="unit">KB</span></dd>
           <dt>Transferred, first visit</dt>
         </div>
         <div class="perf__stat">
@@ -598,7 +623,7 @@
 
     <p class="perf__note">
       No tracking scripts, no font CDN, no cookie banner — because there are no
-      cookies. Your site gets built the same way. Last measured 31 July 2026.
+      cookies. Your site gets built the same way. Last measured 2 August 2026.
     </p>
   </div>
 </section>
@@ -638,6 +663,17 @@
     </div>
   </div>
 </footer>
+
+<!-- ───────────────────────────── STICKY MOBILE CTA ─────────────────────────
+     Mobile only. Rises once the hero has scrolled away and drops back out of
+     sight at the contact section, so it never covers the form's own button.
+──────────────────────────────────────────────────────────────────────────── -->
+<div class="callbar" id="callbar">
+  <a class="btn btn--solid" href="#contact-form" data-whatsapp data-wa-message="Hi NASS! I'd like to request a website.">
+    <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12.04 2A9.9 9.9 0 0 0 2.1 11.9a9.8 9.8 0 0 0 1.35 4.96L2 22l5.28-1.38a9.9 9.9 0 0 0 4.76 1.21h.01a9.9 9.9 0 0 0 9.93-9.9A9.9 9.9 0 0 0 12.04 2Zm5.8 14.05c-.24.68-1.42 1.32-1.96 1.36-.5.05-.98.23-3.3-.69-2.79-1.1-4.55-3.95-4.69-4.14-.14-.19-1.12-1.49-1.12-2.84 0-1.35.7-2.02.95-2.29a1 1 0 0 1 .72-.34h.52c.17 0 .39-.06.6.46l.83 2c.07.14.11.3.02.48l-.3.5c-.1.14-.21.3-.09.52.12.21.54.9 1.17 1.46.8.72 1.48.94 1.7 1.05.2.1.33.09.46-.06l.66-.77c.17-.2.32-.14.53-.07l1.94.92c.21.1.35.15.4.24.05.08.05.5-.19 1.18Z"/></svg>
+    <span>Message us on WhatsApp</span>
+  </a>
+</div>
 
 <script src="assets/js/config.js"></script>
 <script src="assets/js/hero-background.js"></script>

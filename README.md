@@ -60,13 +60,20 @@ between runs on the same unchanged page — a single run once read 80 for a buil
 that reliably measures 93. One lucky run is as dishonest as a made-up number,
 and one unlucky run will send you chasing a regression that isn't there.
 
+**When the spread is inside the noise, publish the floor, not the median.** The
+last three runs read 93 / 94 / 94; the tile says 93. The point of the rule is
+never to overstate, and a visitor who runs the test themselves should get at
+least the number you printed.
+
 Then update the four `data-perf` values in `index.html` and the "Last measured"
 date in the note beneath them. If a number gets worse, publish the worse number
 or delete that tile — never leave a stale one up.
 
-Current values were measured on 31 July 2026 with the hero ribbons on:
-Lighthouse mobile, simulated slow connection, median of three runs —
-93, 303 KB transferred, 2.7 s largest paint, 0 third-party requests.
+Current values were measured on 2 August 2026 with the hero ribbons on:
+Lighthouse mobile, simulated slow connection, three runs —
+93, 310 KB transferred, 2.7 s largest paint, 0 third-party requests.
+(Weight rose from 303 KB when the sticky mobile CTA and the phone field
+landed; that is a real 7 KB, so the tile moved with it.)
 
 Full Lighthouse, all categories: **Performance 93 · Accessibility 100 ·
 Best Practices 100 · SEO 100**. Run the audit without `--only-categories`
@@ -105,6 +112,40 @@ drifting path instead, so it is never frozen.
 Those constraints are load-bearing, not polish: without them this effect costs
 15 Lighthouse points. Fill rate is the whole expense, so if you make the
 ribbons bigger, wider or more numerous, measure again.
+
+## Built for the phone first
+
+Around 90% of the people who open this site will do it on a phone, so the
+mobile behaviour is not a fallback — it's the main case. What that means in
+the code:
+
+- **Form fields are 16px under `@media (pointer: coarse)`.** Below 16px, iOS
+  Safari zooms the whole page when a field takes focus and never zooms back
+  out, leaving the form off-screen sideways for the rest of the visit. It is
+  keyed to the pointer rather than the width on purpose — an iPad in landscape
+  is 1194px wide and zooms exactly the same.
+- **A sticky WhatsApp bar** (`.callbar`) rises once the hero has scrolled away
+  and drops back down from the contact section onward, so it never covers the
+  form's own button or the footer. It carries `inert` whenever it is down —
+  an element translated off-screen is still in the tab order otherwise.
+- **Every tap target clears 44px.** Watch this when editing the nav: the
+  WhatsApp button collapses to an icon on small screens, and its label is
+  moved off-screen with `clip-path` rather than `display: none`, because
+  `display: none` would drop it from the accessible name computation and leave
+  an unnamed link. The SVG beside it is `aria-hidden`, so there would be
+  nothing left to announce.
+- **The phone field is `type="tel"` with `inputmode="tel"`**, so the keypad
+  opens instead of the alphabet. It is optional, and validation only checks
+  that it has seven digits — people write numbers a dozen ways and all of them
+  are correct.
+
+Re-check after any layout change:
+
+```bash
+python3 -m http.server 8000
+# then open http://localhost:8000 in a phone-sized window, or on your phone
+# over the same wifi at http://<your-computer-ip>:8000
+```
 
 ## The menu
 
@@ -155,6 +196,7 @@ assets/js/main.js           nav, reveals, Beirut clock, form
 assets/img/logo.svg         the N mark, standalone
 assets/img/favicon.svg      the mark reversed out of navy, for browser tabs
 assets/img/apple-touch-icon.png
+assets/img/og.jpg           1200×630 link preview — needs your domain in the meta tag
 .superdesign/design-system.md   design system, for Superdesign / future work
 ```
 
@@ -178,8 +220,16 @@ Drag the folder onto [Netlify Drop](https://app.netlify.com/drop), or point
 Vercel / Cloudflare Pages / GitHub Pages at this repo. There is nothing to
 build — publish the root directory as-is.
 
-Before going live: replace `assets/img/og.jpg` with a real social share image
-(1200 × 630) and set its absolute URL in the `og:image` meta tag.
+**Before going live, set your domain in the link-preview tags.** `index.html`
+has three URLs pointing at `https://nassdigital.studio` — `og:url`,
+`og:image` and `twitter:image`. Replace that host with your real one.
+
+This matters more than it looks. Most of this site will be shared as a
+WhatsApp forward, and link scrapers do not run JavaScript and cannot resolve
+a relative path — so with the placeholder domain in place, a forwarded link
+renders as a blank grey card. The image itself (`assets/img/og.jpg`,
+1200 × 630) is already there and on-brand; it just needs an address that
+resolves. Check it afterwards by sending yourself the link on WhatsApp.
 
 Serve the `assets/fonts/` directory with a long cache header (`max-age=31536000,
 immutable`) — the filenames are stable, and repeat visits then cost nothing.

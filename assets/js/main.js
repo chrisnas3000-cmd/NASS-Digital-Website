@@ -83,6 +83,49 @@
   onScroll();
   window.addEventListener("scroll", onScroll, { passive: true });
 
+  /* ── Sticky mobile call-to-action ──────────────────────────────────────
+     Up once the hero is gone, down again at the contact section so it never
+     covers the form's own button. Translated off-screen is not the same as
+     gone: it carries `inert` while it is down, or it stays in the tab order
+     as an invisible control. */
+
+  var callbar = document.getElementById("callbar");
+  var small = window.matchMedia("(max-width: 900px)");
+
+  if (callbar && "IntersectionObserver" in window) {
+    var pastHero = false, reachedContact = false;
+
+    function syncCallbar() {
+      var up = small.matches && pastHero && !reachedContact;
+      callbar.classList.toggle("is-up", up);
+      if (up) callbar.removeAttribute("inert");
+      else callbar.setAttribute("inert", "");
+    }
+
+    callbar.setAttribute("inert", "");
+
+    var watch = function (el, set) {
+      if (!el) return;
+      new IntersectionObserver(function (entries) {
+        set(entries[0]);
+        syncCallbar();
+      }, { threshold: 0 }).observe(el);
+    };
+
+    watch(document.querySelector(".hero"), function (e) { pastHero = !e.isIntersecting; });
+
+    /* Not just "contact is on screen" — also everything below it. Testing
+       intersection alone brought the bar back up over the perf strip and the
+       footer, because contact had scrolled off the top. A negative top means
+       we are past it, and past it is still done asking. */
+    watch(document.getElementById("contact"), function (e) {
+      reachedContact = e.isIntersecting || e.boundingClientRect.top < 0;
+    });
+
+    if (small.addEventListener) small.addEventListener("change", syncCallbar);
+    else if (small.addListener) small.addListener(syncCallbar);
+  }
+
   /* ── Staggered menu ────────────────────────────────────────────────── */
 
   var burger = document.getElementById("burger");
@@ -247,6 +290,14 @@
       ok = false;
     } else setError("email", "");
 
+    /* Optional, so an empty box is fine. Filled, it only has to contain
+       enough digits to be dialable — no format policing. People write
+       numbers a dozen different ways and all of them are correct. */
+    if (data.phone.trim() && data.phone.replace(/\D/g, "").length < 7) {
+      setError("phone", "That looks short for a phone number — or leave it empty.");
+      ok = false;
+    } else setError("phone", "");
+
     if (data.message.trim().length < 10) {
       setError("message", "A sentence or two is enough — just a little more.");
       ok = false;
@@ -260,6 +311,7 @@
     return {
       name: fd.get("name") || "",
       email: fd.get("email") || "",
+      phone: fd.get("phone") || "",
       business: fd.get("business") || "",
       type: fd.get("type") || "",
       budget: fd.get("budget") || "",
@@ -274,6 +326,7 @@
       "",
       "Name: " + d.name,
       "Email: " + d.email,
+      d.phone ? "WhatsApp: " + d.phone : "",
       d.business ? "Business: " + d.business : "",
       "Needs: " + d.type,
       "Budget: " + d.budget,
