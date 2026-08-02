@@ -29,6 +29,12 @@ bad signal"). Never corporate, never hype, never invented statistics.
 **Page structure** — single page: nav → hero → marquee → work → services →
 process → studio/trust → contact → footer.
 
+The hero opens directly on the headline. It carried an availability eyebrow
+("Beirut, Lebanon — taking on new projects") with a pulsing dot; that was
+removed deliberately. It was a claim that would go stale the moment the studio
+was booked, and after the recolour its green was the only one left on a navy,
+blue and gold page.
+
 ---
 
 ## 2. Visual direction — "Blue, white and gold"
@@ -42,9 +48,9 @@ fine grain over everything.
 colour: on a light ground even a dark antique gold reaches only 4.4:1, under
 AA. So gold never carries text below display size and never sits behind small
 white text. Blue takes every job that involves reading — buttons, links,
-numbers, form focus. Gold gets the hero's italic word, the wordmark dot, the
-marquee dots, the promise rules, one menu layer, one work slot, and the
-footer's link hover, where it reaches 9.6:1 against navy. That division is
+numbers, form focus. Gold gets the hero's italic word, the diagonal in the
+logo mark, the marquee dots, the promise rules, one menu layer, one work slot,
+and the footer's link hover, where it reaches 9.6:1 against navy. That division is
 what keeps the page from looking like a bank.
 
 ### Colour
@@ -62,7 +68,7 @@ what keeps the page from looking like a bank.
 | `--blue-d` | `#123A6E` | hover / pressed |
 | `--gold` | `#C9A227` | **display only** — 2.2:1 on white. Marks, dots, and the navy footer |
 | `--gold-ink` | `#A67F12` | the one gold clearing 3:1 for display type (3.4:1) — the hero italic |
-| `--olive` | `#2E7D5B` | availability dot, success state |
+| `--olive` | `#2E7D5B` | form success message |
 | `--line` | `rgba(18,34,56,0.14)` | rules and borders |
 | `--line-soft` | `rgba(18,34,56,0.08)` | section dividers |
 
