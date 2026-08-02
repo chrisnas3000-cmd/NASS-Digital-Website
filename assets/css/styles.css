@@ -389,7 +389,7 @@ p:last-child { margin-bottom: 0; }
   visibility: hidden;            /* also keeps it out of the tab order */
   pointer-events: none;
 }
-.nav.is-menu-open .menu { visibility: visible; pointer-events: auto; }
+.nav.is-menu-open ~ .menu { visibility: visible; pointer-events: auto; }
 
 .menu__layers, .menu__panel {
   position: absolute;
@@ -420,9 +420,9 @@ p:last-child { margin-bottom: 0; }
 }
 
 /* opening: layer 1, layer 2, then the panel */
-.nav.is-menu-open .menu__layer--1 { transform: translateX(0); transition-delay: 0ms; }
-.nav.is-menu-open .menu__layer--2 { transform: translateX(0); transition-delay: 70ms; }
-.nav.is-menu-open .menu__panel   { transform: translateX(0); transition-delay: 140ms; }
+.nav.is-menu-open ~ .menu .menu__layer--1 { transform: translateX(0); transition-delay: 0ms; }
+.nav.is-menu-open ~ .menu .menu__layer--2 { transform: translateX(0); transition-delay: 70ms; }
+.nav.is-menu-open ~ .menu .menu__panel   { transform: translateX(0); transition-delay: 140ms; }
 
 /* closing: panel first, layers trailing behind it */
 .menu__panel   { --out-delay: 0ms; }
@@ -449,7 +449,7 @@ p:last-child { margin-bottom: 0; }
   transform: translateY(115%) rotate(4deg);
   transition: transform 0.75s var(--ease);
 }
-.nav.is-menu-open .menu__item a { transform: none; }
+.nav.is-menu-open ~ .menu .menu__item a { transform: none; }
 .menu__item:nth-child(1) a { transition-delay: 240ms; }
 .menu__item:nth-child(2) a { transition-delay: 300ms; }
 .menu__item:nth-child(3) a { transition-delay: 360ms; }
@@ -480,7 +480,7 @@ p:last-child { margin-bottom: 0; }
   transform: translateY(22px);
   transition: opacity 0.5s var(--ease), transform 0.5s var(--ease);
 }
-.nav.is-menu-open .menu__foot { opacity: 1; transform: none; transition-delay: 420ms; }
+.nav.is-menu-open ~ .menu .menu__foot { opacity: 1; transform: none; transition-delay: 420ms; }
 
 .menu__eyebrow { margin-bottom: 1rem; }
 .menu__wa { margin-bottom: 1.5rem; }
@@ -522,7 +522,7 @@ p:last-child { margin-bottom: 0; }
   opacity: 0;
   transition: opacity 0.45s var(--ease);
 }
-.nav.is-menu-open .menu::before { opacity: 1; }
+.nav.is-menu-open ~ .menu::before { opacity: 1; }
 
 /* ─────────────── hero ─────────────── */
 

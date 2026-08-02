@@ -61,9 +61,10 @@ that reliably measures 93. One lucky run is as dishonest as a made-up number,
 and one unlucky run will send you chasing a regression that isn't there.
 
 **When the spread is inside the noise, publish the floor, not the median.** The
-last three runs read 93 / 94 / 94; the tile says 93. The point of the rule is
+last three runs read 92 / 94 / 95; the tile says 92. The point of the rule is
 never to overstate, and a visitor who runs the test themselves should get at
-least the number you printed.
+least the number you printed. Across six runs of this build the spread has been
+92–95, so 92 is the number essentially anyone will meet or beat.
 
 Then update the four `data-perf` values in `index.html` and the "Last measured"
 date in the note beneath them. If a number gets worse, publish the worse number
@@ -71,9 +72,9 @@ or delete that tile — never leave a stale one up.
 
 Current values were measured on 2 August 2026 with the hero ribbons on:
 Lighthouse mobile, simulated slow connection, three runs —
-93, 310 KB transferred, 2.7 s largest paint, 0 third-party requests.
+92, 311 KB transferred, 2.7 s largest paint, 0 third-party requests.
 (Weight rose from 303 KB when the sticky mobile CTA and the phone field
-landed; that is a real 7 KB, so the tile moved with it.)
+landed; that is real, so the tile moved with it.)
 
 Full Lighthouse, all categories: **Performance 93 · Accessibility 100 ·
 Best Practices 100 · SEO 100**. Run the audit without `--only-categories`
@@ -153,6 +154,15 @@ Under 900px the nav collapses into a staggered panel: a gold layer then a pale
 blue one slide in from the right, the paper panel lands on top of them, then the numbered items
 rise out of their masks. It is CSS transforms and `transition-delay` — no
 animation library.
+
+**The panel is a sibling of `<header>`, not a child of it — keep it that way.**
+It is `position: fixed` with `inset: 0`, and the nav gains a `backdrop-filter`
+once you scroll past 24px. `backdrop-filter` makes an element a containing
+block for fixed descendants, so nested inside the header the panel stopped
+measuring against the viewport and collapsed to the height of the header bar:
+full height on the hero, 66px tall everywhere else. The CSS reaches it with
+`.nav.is-menu-open ~ .menu`. Same trap applies to `filter`, `transform` and
+`will-change`.
 
 The behaviour that matters is in `main.js`:
 

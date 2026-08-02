@@ -253,6 +253,13 @@ When it is built:
   hidden from screen readers when closed, trap Tab while open, close on Escape,
   return focus to whatever opened it, and lock the page behind it. A panel that
   is merely translated off-screen is still in the tab order.
+- **A full-screen overlay lives at the top level of `<body>`, never inside the
+  header.** `backdrop-filter`, `filter`, `transform` and `will-change` all make
+  an element a containing block for `position: fixed` descendants — so a fixed
+  overlay nested in the sticky nav stops resolving against the viewport the
+  moment the nav gains its scrolled blur. The menu shipped this way: full
+  height on the hero, 66px tall — the height of the header bar — everywhere
+  else. Toggling a class on the nav is fine; being a *child* of it is not.
 - No third-party JavaScript. No framework. If a feature needs a build step, it
   probably doesn't belong on this site.
 - Decoration yields to the page. Anything animated must hold its frames until
